@@ -162,9 +162,10 @@ export function CartDrawer() {
                     Order Reserved
                   </h3>
                   <p className="text-[13px] text-neutral-600 leading-relaxed">
-                    Reference <strong>{orderRef}</strong> has been created. Once live Shopify
-                    Admin products are synced, checkout automatically routes directly to Shopify
-                    Payments.
+                    Thank you for ordering with ARG Style. Reservation{' '}
+                    <strong>{orderRef}</strong> is confirmed — our team will follow up with
+                    payment and dispatch details shortly, or reach us anytime at{' '}
+                    <span className="text-[#141413]">support@argstyle.com</span>.
                   </p>
                   <button
                     type="button"

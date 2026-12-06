@@ -1,7 +1,9 @@
 import type { Product, ProductVariant } from '@/lib/types';
 
-const domain = process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN;
-const storefrontAccessToken = process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN;
+const domain = process.env.SHOPIFY_STORE_DOMAIN || process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN;
+const storefrontAccessToken =
+  process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN ||
+  process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN;
 const apiVersion = '2024-10';
 
 export function isShopifyConfigured(): boolean {
@@ -9,7 +11,8 @@ export function isShopifyConfigured(): boolean {
     domain &&
       storefrontAccessToken &&
       !domain.includes('your-store-name') &&
-      !storefrontAccessToken.includes('your_storefront')
+      !storefrontAccessToken.includes('your_storefront') &&
+      !storefrontAccessToken.startsWith('shpss_')
   );
 }
 
@@ -134,7 +137,7 @@ function normalizeShopifyProduct(node: ShopifyProductNode): Product {
     material: 'Organic Cotton',
     collections: Array.from(new Set(['all', 'autumn-winter-26', ...collectionHandles])),
     tags: node.tags || [],
-    images: images.length > 0 ? images : ['/catalog/p-vest-1.png'],
+    images: images.length > 0 ? images : ['/catalog/p-vest-1.jpg'],
     sizes: sizes.length > 0 ? sizes : ['One Size'],
     outOfStockSizes,
     variants,

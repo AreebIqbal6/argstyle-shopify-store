@@ -77,8 +77,8 @@ export default function CartPage() {
               Order Reserved • {orderRef}
             </h2>
             <p className="text-[13px] font-light text-neutral-600 leading-relaxed">
-              Thank you for shopping with ARG Style. Live Shopify checkout automatically redirects
-              to Shopify Payments once products are published on your connected store.
+              Thank you for shopping with ARG Style. Your order reservation has been received and
+              our team will confirm dispatch details via email.
             </p>
           </div>
         ) : cart.length === 0 ? (
