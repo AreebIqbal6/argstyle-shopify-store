@@ -11,7 +11,7 @@ export function GreenerChoiceSection() {
 
   return (
     <section className="w-full mt-12">
-      {/* Full-width Soft Sage Band matching Copenhagen Colors */}
+      {/* Full-width Soft Sage Sustainability Banner */}
       <div
         className="w-full py-9 px-6 text-center"
         style={{ backgroundColor: '#D8E4D4' }}

@@ -222,7 +222,7 @@ export function CollectionView({
 
   return (
     <div className="w-full bg-white pb-20">
-      {/* Centered Header matching copenhagen_collection.png */}
+      {/* Centered Collection Header */}
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 pt-10 pb-8 text-center">
         <nav aria-label="Breadcrumb" className="text-[12px] font-light text-neutral-600 mb-2">
           <Link href="/" className="hover:underline">

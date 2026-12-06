@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function LifeWithKidsPage() {
   return (
     <div className="w-full bg-white pb-20">
-      {/* Editorial Intro Header matching Copenhagen Colors Life with Kids */}
+      {/* Editorial Intro Header */}
       <section className="max-w-[920px] mx-auto px-6 pt-14 pb-12 text-center">
         <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#7C94B4] mb-3">
           ARG STYLE JOURNAL

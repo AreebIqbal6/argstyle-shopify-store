@@ -211,7 +211,7 @@ export default function CartPage() {
         </section>
       )}
 
-      {/* Popular Picks (matching Copenhagen Colors /cart) */}
+      {/* Popular Picks */}
       <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-12 border-t border-[#E8E8E1]">
         <h2 className="text-center text-[18px] font-medium uppercase tracking-[0.16em] text-black mb-8">
           Popular picks

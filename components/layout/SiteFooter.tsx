@@ -33,7 +33,7 @@ export function SiteFooter() {
       style={{ backgroundColor: '#7C94B4' }}
     >
       <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
-        {/* Exact 5-Column Copenhagen Colors Footer Grid */}
+        {/* 5-Column Storefront Footer Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
           {/* Col 1: Information */}
           <div>

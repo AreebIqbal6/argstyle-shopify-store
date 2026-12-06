@@ -95,13 +95,13 @@ export function HeroSlideshow() {
                 isActive ? 'scale-100' : 'scale-[1.04]'
               }`}
             />
-            {/* Refined bottom vignette scrim guaranteeing WCAG AA+ contrast for overlay typography */}
+            {/* Bottom gradient scrim for legible overlay text */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/48 via-black/14 to-transparent" />
           </div>
         );
       })}
 
-      {/* Centered Bottom Overlay Typography & Tactile CTA (Strictly 2-Line Iron Rule) */}
+      {/* Centered Bottom Overlay Copy & CTA */}
       <div className="absolute inset-x-0 bottom-12 sm:bottom-16 z-20 flex flex-col items-center text-center px-6">
         <p className="text-[11px] sm:text-[13px] font-normal uppercase tracking-[0.28em] text-white/95 mb-2.5 drop-shadow-xs">
           {current.subtitle}

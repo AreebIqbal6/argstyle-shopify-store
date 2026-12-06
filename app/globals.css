@@ -30,7 +30,7 @@
   --colorTextSavings: #C20000;
   --colorGreenerBg: #D8E4D4;
 
-  /* Emil Kowalski custom UI curves */
+  /* UI easing curves */
   --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-expo: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -76,7 +76,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Tactile button press response (Emil Kowalski Design Engineering) */
+/* Subtle press feedback for interactive controls */
 .btn-tactile {
   transition: transform 150ms var(--ease-out-expo), background-color 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease;
 }
