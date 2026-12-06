@@ -16,6 +16,25 @@ export function isShopifyConfigured(): boolean {
   );
 }
 
+/**
+ * Checks whether the connected Shopify store still has its storefront password
+ * gate enabled (which causes Shopify to redirect checkout links to /password).
+ */
+export async function isShopifyPasswordProtected(): Promise<boolean> {
+  if (!isShopifyConfigured() || !domain) return true;
+  try {
+    const res = await fetch(`https://${domain}/`, {
+      method: 'HEAD',
+      redirect: 'manual',
+      cache: 'no-store',
+    });
+    const location = res.headers.get('location') || '';
+    return res.status >= 300 && res.status < 400 && location.includes('/password');
+  } catch {
+    return false;
+  }
+}
+
 interface ShopifyGraphQLResponse<T> {
   data?: T;
   errors?: Array<{ message: string }>;

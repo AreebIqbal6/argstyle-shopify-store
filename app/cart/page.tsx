@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Minus, Plus, X, CheckCircle2 } from 'lucide-react';
 import { useStore } from '@/lib/context/store-context';
 import { ProductGrid } from '@/components/product/ProductGrid';
@@ -9,6 +10,7 @@ import { checkoutAction } from '@/app/actions';
 import type { Product } from '@/lib/types';
 
 export default function CartPage() {
+  const router = useRouter();
   const {
     cart,
     cartSubtotal,
@@ -39,6 +41,10 @@ export default function CartPage() {
         cart.map((c) => ({ merchandiseId: c.variantId, quantity: c.quantity }))
       );
       if (res.checkoutUrl) {
+        if (res.checkoutUrl.startsWith('/')) {
+          router.push(res.checkoutUrl);
+          return;
+        }
         window.location.href = res.checkoutUrl;
         return;
       }

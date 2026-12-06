@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import NumberFlow from '@number-flow/react';
 import { X, Plus, Minus, ShoppingBag, CheckCircle2 } from 'lucide-react';
@@ -11,6 +12,7 @@ import { checkoutAction } from '@/app/actions';
 const EASE_DRAWER: [number, number, number, number] = [0.32, 0.72, 0, 1];
 
 export function CartDrawer() {
+  const router = useRouter();
   const {
     cart,
     cartSubtotal,
@@ -62,6 +64,11 @@ export function CartDrawer() {
       }));
       const res = await checkoutAction(lines);
       if (res.checkoutUrl) {
+        if (res.checkoutUrl.startsWith('/')) {
+          closeCart();
+          router.push(res.checkoutUrl);
+          return;
+        }
         window.location.href = res.checkoutUrl;
         return;
       }
