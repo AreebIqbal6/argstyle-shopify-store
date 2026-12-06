@@ -12,7 +12,7 @@ const EASE_OUT_EXPO: [number, number, number, number] = [0.23, 1, 0.32, 1];
 const EASE_DRAWER: [number, number, number, number] = [0.32, 0.72, 0, 1];
 
 export function SiteHeader() {
-  const { cartCount, openCart, openSearch } = useStore();
+  const { cartCount, openCart, openSearch, user } = useStore();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
@@ -72,7 +72,7 @@ export function SiteHeader() {
       onMouseLeave={handleMouseLeave}
     >
       {/* Crisp Single-Row Executive Header */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-[68px] lg:h-[84px] flex items-center justify-between gap-4">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-[76px] lg:h-[92px] flex items-center justify-between gap-4">
         {/* Mobile Hamburger */}
         <button
           type="button"
@@ -83,7 +83,7 @@ export function SiteHeader() {
           <Menu size={22} strokeWidth={1.5} />
         </button>
 
-        {/* Brand Logo (ARG Style) */}
+        {/* Brand Logo (Enlarged ARG Style Mark) */}
         <Link
           href="/"
           className="flex items-center shrink-0"
@@ -92,10 +92,10 @@ export function SiteHeader() {
           <Image
             src="/arg-style-logo.png"
             alt="ARG Style"
-            width={148}
-            height={48}
+            width={260}
+            height={130}
             priority
-            className="h-8 sm:h-9 lg:h-10 w-auto object-contain"
+            className="h-[58px] sm:h-[68px] lg:h-[80px] w-auto object-contain"
           />
         </Link>
 
@@ -152,11 +152,16 @@ export function SiteHeader() {
         {/* Right Utility Icons (Account, Search with ⌘K hint, Cart with spring count) */}
         <div className="flex items-center gap-3 sm:gap-4 text-[#1C1D1D] shrink-0">
           <Link
-            href="/account"
-            aria-label="Account"
-            className="btn-tactile hidden sm:flex items-center justify-center p-1.5 rounded-full hover:bg-[#FAF9F7] transition-colors"
+            href={user?.role === 'admin' ? '/admin' : '/account'}
+            aria-label={user ? `Account (${user.name})` : 'Account'}
+            className="btn-tactile hidden sm:flex items-center gap-1.5 px-2 py-1.5 rounded-full hover:bg-[#FAF9F7] transition-colors"
           >
             <User size={19} strokeWidth={1.5} />
+            {user && (
+              <span className="hidden xl:inline-block text-[11px] font-medium text-[#321004] max-w-[90px] truncate">
+                {user.name.split(' ')[0]}
+              </span>
+            )}
           </Link>
 
           <button
@@ -280,9 +285,9 @@ export function SiteHeader() {
                 <Image
                   src="/arg-style-logo.png"
                   alt="ARG Style"
-                  width={120}
-                  height={38}
-                  className="h-7 w-auto object-contain"
+                  width={168}
+                  height={54}
+                  className="h-10 w-auto object-contain"
                 />
                 <button
                   type="button"

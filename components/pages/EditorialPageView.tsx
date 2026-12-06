@@ -2,13 +2,9 @@
 
 import React, { useState, useActionState } from 'react';
 import Link from 'next/link';
-import { ChevronDown, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { ChevronDown, CheckCircle2 } from 'lucide-react';
 import type { EditorialPageData } from '@/lib/data/pages';
 import { submitInquiryFormAction } from '@/app/actions';
-import {
-  ALL_SUSTAINABILITY_BADGES,
-  SustainabilityIcon,
-} from '@/components/icons/SustainabilityIcons';
 
 export function EditorialPageView({ page }: { page: EditorialPageData }) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -16,15 +12,14 @@ export function EditorialPageView({ page }: { page: EditorialPageData }) {
 
   return (
     <div className="w-full bg-white pb-20">
-      {/* Optional Full-Width Editorial Hero Banner */}
       {page.heroImage ? (
         <section className="relative w-full h-[300px] sm:h-[380px] lg:h-[440px] overflow-hidden bg-[#D8D3CC]">
           <img
             src={page.heroImage}
             alt={page.heroTitle}
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-top"
           />
-          <div className="absolute inset-0 bg-black/30 flex flex-col items-center justify-center text-center px-6">
+          <div className="absolute inset-0 bg-black/35 flex flex-col items-center justify-center text-center px-6">
             <h1 className="text-[26px] sm:text-[36px] font-semibold uppercase tracking-[0.14em] text-white">
               {page.heroTitle}
             </h1>
@@ -52,7 +47,6 @@ export function EditorialPageView({ page }: { page: EditorialPageData }) {
         </section>
       )}
 
-      {/* Intro Callout */}
       {page.intro && (
         <div className="max-w-[820px] mx-auto px-6 pt-12 text-center">
           <p className="text-[18px] sm:text-[21px] font-light text-[#1C1D1D] leading-relaxed">
@@ -61,55 +55,6 @@ export function EditorialPageView({ page }: { page: EditorialPageData }) {
         </div>
       )}
 
-      {/* Recall Details Notice Box */}
-      {page.recallDetails && (
-        <section className="max-w-[860px] mx-auto px-6 pt-8">
-          <div className="border border-[#D12631]/30 bg-[#FFF8F8] rounded-[4px] p-6 sm:p-8 space-y-4">
-            <div className="flex items-center gap-2.5 text-[#D12631]">
-              <AlertTriangle size={20} strokeWidth={1.8} />
-              <h2 className="text-[14px] font-semibold uppercase tracking-[0.16em]">
-                Affected Product Identification
-              </h2>
-            </div>
-            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px] pt-2">
-              <div>
-                <dt className="text-neutral-500 uppercase text-[11px] tracking-[0.12em]">
-                  Product Name
-                </dt>
-                <dd className="font-medium text-black mt-0.5">{page.recallDetails.productName}</dd>
-              </div>
-              <div>
-                <dt className="text-neutral-500 uppercase text-[11px] tracking-[0.12em]">
-                  Item Number
-                </dt>
-                <dd className="font-medium text-black mt-0.5">{page.recallDetails.itemNumber}</dd>
-              </div>
-              <div>
-                <dt className="text-neutral-500 uppercase text-[11px] tracking-[0.12em]">
-                  Batch / Lot Number
-                </dt>
-                <dd className="font-medium text-black mt-0.5">{page.recallDetails.batchNumber}</dd>
-              </div>
-              <div>
-                <dt className="text-neutral-500 uppercase text-[11px] tracking-[0.12em]">
-                  Sales Period
-                </dt>
-                <dd className="font-medium text-black mt-0.5">{page.recallDetails.salesPeriod}</dd>
-              </div>
-            </dl>
-            <p className="text-[13px] font-light text-neutral-700 leading-relaxed pt-2 border-t border-[#D12631]/15">
-              {page.recallDetails.reason}
-            </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-[13px] font-light text-neutral-800">
-              {page.recallDetails.actionSteps.map((step, i) => (
-                <li key={i}>{step}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      {/* Content Sections */}
       {page.sections.length > 0 && (
         <div className="max-w-[1100px] mx-auto px-6 py-12 space-y-14">
           {page.sections.map((sec, idx) =>
@@ -137,7 +82,7 @@ export function EditorialPageView({ page }: { page: EditorialPageData }) {
                   <img
                     src={sec.image}
                     alt={sec.heading}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-top"
                   />
                 </div>
               </div>
@@ -168,23 +113,6 @@ export function EditorialPageView({ page }: { page: EditorialPageData }) {
         </div>
       )}
 
-      {/* Sustainability Icons Showcase (Our Sustainable Choice) */}
-      {page.showSustainabilityBadges && (
-        <section className="max-w-[1100px] mx-auto px-6 py-8 border-t border-[#E8E8E1]">
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-6 justify-items-center text-center pt-6">
-            {ALL_SUSTAINABILITY_BADGES.map((b) => (
-              <div key={b.key} className="flex flex-col items-center gap-2.5 max-w-[130px]">
-                <SustainabilityIcon type={b.key} size={78} />
-                <span className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#1C1D1D]">
-                  {b.label}
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* FAQ Interactive Accordions */}
       {page.faqItems && page.faqItems.length > 0 && (
         <section className="max-w-[820px] mx-auto px-6 py-12">
           <div className="divide-y divide-[#E8E8E1] border-t border-b border-[#E8E8E1]">
@@ -222,16 +150,11 @@ export function EditorialPageView({ page }: { page: EditorialPageData }) {
         </section>
       )}
 
-      {/* Interactive Forms (Contact / Wholesale / EU Withdrawal) */}
       {page.formType && (
         <section className="max-w-[680px] mx-auto px-6 pt-4 pb-8">
           <div className="border border-[#E8E8E1] rounded-[4px] p-6 sm:p-10 bg-[#FAFAFA]">
             <h2 className="text-[18px] font-semibold uppercase tracking-[0.16em] text-black mb-6 text-center">
-              {page.formType === 'wholesale'
-                ? 'APPLY HERE'
-                : page.formType === 'withdrawal'
-                ? 'SUBMIT WITHDRAWAL REQUEST'
-                : 'SEND US A MESSAGE'}
+              {page.formType === 'wholesale' ? 'RETAIL PARTNER APPLICATION' : 'SEND US A MESSAGE'}
             </h2>
 
             {formState?.success ? (
@@ -253,7 +176,7 @@ export function EditorialPageView({ page }: { page: EditorialPageData }) {
                     <input
                       type="text"
                       name="name"
-                      required={page.formType !== 'withdrawal'}
+                      required
                       className="w-full h-[44px] px-3.5 bg-white border border-[#E8E8E1] rounded-[3px] text-[13px] focus:outline-none focus:border-[#7C94B4]"
                     />
                   </div>
@@ -285,29 +208,15 @@ export function EditorialPageView({ page }: { page: EditorialPageData }) {
                     </div>
                     <div>
                       <label className="block text-[11px] uppercase tracking-[0.18em] text-neutral-700 mb-1.5">
-                        Country / Website
+                        City in Pakistan
                       </label>
                       <input
                         type="text"
-                        name="website"
+                        name="city"
+                        placeholder="e.g. Lahore, Karachi, Islamabad"
                         className="w-full h-[44px] px-3.5 bg-white border border-[#E8E8E1] rounded-[3px] text-[13px] focus:outline-none focus:border-[#7C94B4]"
                       />
                     </div>
-                  </div>
-                )}
-
-                {page.formType === 'withdrawal' && (
-                  <div>
-                    <label className="block text-[11px] uppercase tracking-[0.18em] text-neutral-700 mb-1.5">
-                      Order Number *
-                    </label>
-                    <input
-                      type="text"
-                      name="orderNumber"
-                      required
-                      placeholder="e.g. #ARG-1042"
-                      className="w-full h-[44px] px-3.5 bg-white border border-[#E8E8E1] rounded-[3px] text-[13px] focus:outline-none focus:border-[#7C94B4]"
-                    />
                   </div>
                 )}
 
@@ -332,7 +241,7 @@ export function EditorialPageView({ page }: { page: EditorialPageData }) {
                   className="w-full h-[46px] text-[12px] font-semibold uppercase tracking-[0.25em] text-white rounded-[3px] hover:opacity-90 transition-opacity cursor-pointer"
                   style={{ backgroundColor: '#7C94B4' }}
                 >
-                  {isPending ? 'SENDING...' : 'SEND'}
+                  {isPending ? 'SENDING...' : 'SEND MESSAGE'}
                 </button>
               </form>
             )}

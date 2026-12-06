@@ -6,7 +6,6 @@ import NumberFlow from '@number-flow/react';
 import { ChevronDown, Minus, Plus, Check } from 'lucide-react';
 import type { Product } from '@/lib/types';
 import { useStore } from '@/lib/context/store-context';
-import { SustainabilityIcon, ALL_SUSTAINABILITY_BADGES } from '@/components/icons/SustainabilityIcons';
 import { ProductGrid } from './ProductGrid';
 
 export function ProductDetailView({
@@ -16,8 +15,7 @@ export function ProductDetailView({
   product: Product;
   relatedProducts: Product[];
 }) {
-  const { addToCart, formatPrice, currency, recentlyViewed, trackRecentlyViewed, allProducts } =
-    useStore();
+  const { addToCart, formatPrice, recentlyViewed, trackRecentlyViewed, allProducts } = useStore();
   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
   const firstAvailableSize =
     product.sizes.find((s) => !product.outOfStockSizes?.includes(s)) || product.sizes[0];
@@ -57,23 +55,20 @@ export function ProductDetailView({
     setTimeout(() => setAdded(false), 1600);
   };
 
-  const lineTotalConverted = Number(
-    (product.price * quantity * currency.rate).toFixed(currency.code === 'PKR' ? 0 : 2)
-  );
-  const numberFormat = {
-    minimumFractionDigits: currency.code === 'PKR' ? 0 : 2,
-    maximumFractionDigits: currency.code === 'PKR' ? 0 : 2,
-  };
+  const lineTotalPkr = Math.round(product.price * quantity);
 
   const accordions = [
-    { key: 'materials', title: 'MATERIALS', content: product.materialsDetail },
-    { key: 'cleaning', title: 'CLEANING INSTRUCTIONS', content: product.cleaningInstructions },
-    { key: 'sizeguide', title: 'SIZEGUIDE', content: product.sizeGuideNote },
-    { key: 'certification', title: 'CERTIFICATION', content: product.certification },
-    { key: 'origin', title: 'COUNTRY OF ORIGIN', content: product.countryOfOrigin },
+    { key: 'materials', title: 'FABRIC & COMPOSITION', content: product.materialsDetail },
+    { key: 'cleaning', title: 'CARE INSTRUCTIONS', content: product.cleaningInstructions },
+    { key: 'sizeguide', title: 'SIZE & FIT GUIDE', content: product.sizeGuideNote },
+    {
+      key: 'delivery',
+      title: 'DELIVERY ACROSS PAKISTAN',
+      content:
+        'Dispatched within 24 hours across Pakistan via TCS, Leopards, or PostEx. Standard delivery Rs. 250 — Free on all orders over Rs. 5,000. Cash on Delivery, JazzCash, Easypaisa, Visa/Mastercard, and Raast accepted.',
+    },
+    { key: 'origin', title: 'CRAFTED IN', content: product.countryOfOrigin },
   ];
-
-  const badgeMetaMap = new Map(ALL_SUSTAINABILITY_BADGES.map((b) => [b.key, b.label]));
 
   return (
     <div className="w-full bg-white pb-16 lg:pb-0">
@@ -82,31 +77,32 @@ export function ProductDetailView({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Gallery (Vertical Thumbnails + Main Image) */}
           <div className="lg:col-span-7 flex flex-col-reverse sm:flex-row gap-4">
-            {/* Thumbnails Column */}
-            <div className="flex sm:flex-col gap-3 overflow-x-auto sm:overflow-visible sm:w-[76px] shrink-0">
-              {product.images.map((img, idx) => (
-                <button
-                  key={`${img}-${idx}`}
-                  type="button"
-                  onClick={() => setSelectedImageIdx(idx)}
-                  aria-label={`View image ${idx + 1}`}
-                  aria-current={selectedImageIdx === idx ? 'true' : undefined}
-                  className={`btn-tactile w-[68px] h-[90px] sm:w-[76px] sm:h-[102px] rounded-[6px] overflow-hidden border transition-[border-color,box-shadow] shrink-0 cursor-pointer bg-[#FAF9F7] ${
-                    selectedImageIdx === idx
-                      ? 'border-[#1C1D1D] ring-1 ring-[#1C1D1D]'
-                      : 'border-[#E8E8E1] hover:border-neutral-400'
-                  }`}
-                >
-                  <img
-                    src={img}
-                    alt={`${product.title} view ${idx + 1}`}
-                    width={152}
-                    height={204}
-                    className="w-full h-full object-cover"
-                  />
-                </button>
-              ))}
-            </div>
+            {product.images.length > 1 && (
+              <div className="flex sm:flex-col gap-3 overflow-x-auto sm:overflow-visible sm:w-[76px] shrink-0">
+                {product.images.map((img, idx) => (
+                  <button
+                    key={`${img}-${idx}`}
+                    type="button"
+                    onClick={() => setSelectedImageIdx(idx)}
+                    aria-label={`View image ${idx + 1}`}
+                    aria-current={selectedImageIdx === idx ? 'true' : undefined}
+                    className={`btn-tactile w-[68px] h-[90px] sm:w-[76px] sm:h-[102px] rounded-[6px] overflow-hidden border transition-[border-color,box-shadow] shrink-0 cursor-pointer bg-[#FAF9F7] ${
+                      selectedImageIdx === idx
+                        ? 'border-[#1C1D1D] ring-1 ring-[#1C1D1D]'
+                        : 'border-[#E8E8E1] hover:border-neutral-400'
+                    }`}
+                  >
+                    <img
+                      src={img}
+                      alt={`${product.title} view ${idx + 1}`}
+                      width={152}
+                      height={204}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
 
             {/* Primary Studio Image */}
             <div className="flex-1 bg-[#FAF9F7] rounded-[6px] overflow-hidden">
@@ -117,7 +113,7 @@ export function ProductDetailView({
                   width={900}
                   height={1125}
                   fetchPriority="high"
-                  className="w-full h-full object-cover object-center transition-opacity duration-300"
+                  className="w-full h-full object-cover object-top transition-opacity duration-300"
                 />
               </div>
             </div>
@@ -125,7 +121,6 @@ export function ProductDetailView({
 
           {/* Right Product Info Column */}
           <div className="lg:col-span-5 pt-1 lg:sticky lg:top-28">
-            {/* Breadcrumb */}
             <nav aria-label="Breadcrumb" className="text-[12px] font-light text-neutral-500 mb-3">
               <Link href="/" className="hover:underline">
                 Home
@@ -133,20 +128,19 @@ export function ProductDetailView({
               / <span className="text-[#1C1D1D]">{product.productType}</span>
             </nav>
 
-            {/* Title */}
             <h1 className="text-[20px] sm:text-[23px] font-semibold uppercase tracking-[0.04em] text-[#141413] leading-snug">
               {product.title}
             </h1>
 
-            {/* Price & Tax Note with NumberFlow */}
+            {/* Native PKR Price with NumberFlow */}
             <div className="mt-2.5">
               <div className="tabular-nums flex items-center gap-3">
-                <span className="text-[17px] font-normal text-[#1C1D1D]">
-                  {currency.symbol}
+                <span className="text-[19px] font-semibold text-[#1C1D1D]">
+                  Rs.{' '}
                   <NumberFlow
-                    value={lineTotalConverted}
-                    locales={currency.format === 'eu' ? 'de-DE' : 'en-US'}
-                    format={numberFormat}
+                    value={lineTotalPkr}
+                    locales="en-PK"
+                    format={{ minimumFractionDigits: 0, maximumFractionDigits: 0 }}
                   />
                 </span>
                 {product.compareAtPrice && product.compareAtPrice > product.price && (
@@ -155,12 +149,12 @@ export function ProductDetailView({
                   </span>
                 )}
               </div>
-              <p className="text-[11px] font-light text-neutral-500 mt-0.5">
-                Tax included. Free shipping worldwide over €150.
+              <p className="text-[11px] font-light text-neutral-500 mt-1">
+                Inclusive of all taxes · Free delivery across Pakistan over Rs. 5,000.
               </p>
             </div>
 
-            {/* Visual Color Variant Thumbnail Box */}
+            {/* Visual Color Variant Swatches */}
             {product.swatches && product.swatches.length > 0 && (
               <div className="mt-4 flex items-center gap-2.5">
                 {product.swatches.map((sw) => {
@@ -180,7 +174,7 @@ export function ProductDetailView({
                           alt={sw.name}
                           width={100}
                           height={128}
-                          className="w-full h-full object-cover rounded-[3px]"
+                          className="w-full h-full object-cover object-top rounded-[3px]"
                         />
                       ) : (
                         <span
@@ -194,7 +188,7 @@ export function ProductDetailView({
               </div>
             )}
 
-            {/* Size Selector Pills */}
+            {/* Size Selector */}
             <div className="mt-5">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[11px] uppercase tracking-[0.18em] text-neutral-500">
@@ -218,7 +212,7 @@ export function ProductDetailView({
                       type="button"
                       disabled={isOos}
                       onClick={() => setSelectedSize(size)}
-                      className={`btn-tactile tabular-nums min-w-[60px] h-[36px] px-3 text-[12px] rounded-[4px] border transition-colors ${
+                      className={`btn-tactile tabular-nums min-w-[56px] h-[38px] px-3 text-[12px] rounded-[4px] border transition-colors ${
                         isOos
                           ? 'border-[#F2F1EC] text-neutral-300 line-through cursor-not-allowed bg-[#FAF9F7]'
                           : isSelected
@@ -233,7 +227,7 @@ export function ProductDetailView({
               </div>
             </div>
 
-            {/* Quantity Stepper + Full-Width #7C94B4 ADD TO CART */}
+            {/* Quantity Stepper + Add to Bag */}
             <div className="mt-5 flex items-center gap-3">
               <div className="inline-flex items-center h-[46px] border border-[#E8E8E1] rounded-[3px] bg-white">
                 <button
@@ -276,23 +270,11 @@ export function ProductDetailView({
             </div>
 
             {/* Product Description */}
-            <p className="mt-5 text-[13.5px] font-light text-[#1C1D1D] leading-[1.68]">
+            <p className="mt-6 pb-6 border-b border-[#E8E8E1] text-[13.5px] font-light text-[#1C1D1D] leading-[1.68]">
               {product.description}
             </p>
 
-            {/* 5 Sustainability Badges Strip */}
-            <div className="mt-7 pb-6 grid grid-cols-5 gap-2 border-b border-[#E8E8E1]">
-              {product.sustainabilityBadges.slice(0, 5).map((badgeKey) => (
-                <div key={badgeKey} className="flex flex-col items-center text-center gap-1.5">
-                  <SustainabilityIcon type={badgeKey} size={48} />
-                  <span className="text-[8.5px] font-medium uppercase tracking-[0.06em] text-[#1C1D1D] leading-tight">
-                    {badgeMetaMap.get(badgeKey) || badgeKey}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            {/* 5 Smooth Collapsible Accordions */}
+            {/* Clean Collapsible Accordions (Zero Certification Tabs) */}
             <div className="divide-y divide-[#E8E8E1] border-b border-[#E8E8E1]">
               {accordions.map((acc) => {
                 const isOpen = openAccordion === acc.key;
@@ -338,7 +320,7 @@ export function ProductDetailView({
 
       {/* Sticky Mobile Add-to-Bag Conversion Bar */}
       {showStickyBar && (
-        <div className="lg:hidden fixed inset-x-0 bottom-0 z-30 bg-white/96 backdrop-blur-md border-t border-[#E8E8E1] px-4 py-3 flex items-center justify-between gap-3 shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.14)]">
+        <div className="lg:hidden fixed inset-x-0 bottom-0 z-30 bg-white border-t border-[#E8E8E1] px-4 py-3 flex items-center justify-between gap-3 shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.14)]">
           <div className="min-w-0">
             <p className="text-[12px] font-medium text-[#141413] truncate">{product.title}</p>
             <p className="tabular-nums text-[12px] text-neutral-600">

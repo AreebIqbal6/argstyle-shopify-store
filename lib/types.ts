@@ -16,15 +16,6 @@ export interface ProductColorSwatch {
   productHandle?: string;
 }
 
-export type SustainabilityBadgeKey =
-  | 'non-toxic'
-  | 'flexibility'
-  | 'pure-organic'
-  | 'breathable'
-  | 'ecological'
-  | 'all-processing'
-  | 'third-party';
-
 export interface Product {
   id: string;
   handle: string;
@@ -32,6 +23,7 @@ export interface Product {
   subtitle?: string;
   colorName: string;
   colorHex: string;
+  /** Price in Pakistani Rupees (PKR) */
   price: number;
   compareAtPrice?: number;
   pricePrefix?: string;
@@ -48,9 +40,7 @@ export interface Product {
   materialsDetail: string;
   cleaningInstructions: string;
   sizeGuideNote: string;
-  certification: string;
   countryOfOrigin: string;
-  sustainabilityBadges: SustainabilityBadgeKey[];
   quickAddMode?: 'sizes' | 'single';
   isShopifyLive?: boolean;
 }
@@ -74,6 +64,7 @@ export interface CartItem {
   title: string;
   size: string;
   color: string;
+  /** Unit price in Pakistani Rupees (PKR) */
   price: number;
   image: string;
   quantity: number;
@@ -82,11 +73,11 @@ export interface CartItem {
 
 export interface CurrencyConfig {
   country: string;
-  code: string;
+  code: 'PKR';
   symbol: string;
   rate: number;
   flag: string;
-  format: 'eu' | 'prefix';
+  format: 'prefix';
 }
 
 export interface BlogArticle {
@@ -105,4 +96,69 @@ export interface BlogArticle {
     answer: string;
   }[];
   featuredHandles: string[];
+}
+
+export type PakistanPaymentMethod = 'cod' | 'jazzcash' | 'easypaisa' | 'card' | 'bank-transfer';
+
+export type OrderStatus =
+  | 'pending'
+  | 'confirmed'
+  | 'packed'
+  | 'dispatched'
+  | 'delivered'
+  | 'cancelled';
+
+export type PaymentStatus = 'cod-due' | 'pending-verification' | 'paid' | 'failed';
+
+export type CourierPartner = 'TCS' | 'Leopards' | 'PostEx' | 'Trax' | 'Self-Dispatch';
+
+export interface OrderRecord {
+  orderNumber: string;
+  createdAt: string;
+  updatedAt: string;
+  userId?: string | null;
+  customer: {
+    email: string;
+    firstName: string;
+    lastName: string;
+    phone: string;
+    address: string;
+    apartment?: string;
+    city: string;
+    province: string;
+    postalCode?: string;
+  };
+  items: Array<{
+    title: string;
+    handle?: string;
+    size: string;
+    quantity: number;
+    price: number;
+    image?: string;
+    variantId: string;
+  }>;
+  subtotalPkr: number;
+  discountPkr: number;
+  shippingPkr: number;
+  totalPkr: number;
+  promoCode?: string | null;
+  shippingMethod: 'standard' | 'express';
+  paymentMethod: PakistanPaymentMethod;
+  paymentStatus: PaymentStatus;
+  paymentReference?: string | null;
+  orderStatus: OrderStatus;
+  courier?: CourierPartner;
+  trackingNumber?: string | null;
+  orderNote?: string | null;
+}
+
+export interface PublicUser {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  city?: string;
+  address?: string;
+  role: 'customer' | 'admin';
+  createdAt: string;
 }

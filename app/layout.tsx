@@ -24,19 +24,19 @@ const outfit = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.argstyle.com'),
   title: {
-    default: 'ARG STYLE — A Colorful Universe For a Wonderful Life',
+    default: 'ARG STYLE Pakistan — Contemporary Clothing & Footwear',
     template: '%s – ARG STYLE',
   },
   description:
-    'ARG Style — GOTS & OCS certified organic apparel, footwear, knitwear, and multifunctional baby equipment crafted for color, comfort, and timeless durability.',
+    'ARG Style Pakistan — contemporary everyday clothing, sweatshirts, tees, outerwear, denim, and footwear for men, women, and youth with Cash on Delivery, JazzCash, Easypaisa, and nationwide shipping across Pakistan.',
   manifest: '/manifest.json',
   alternates: {
     canonical: 'https://www.argstyle.com/',
   },
   openGraph: {
-    title: 'ARG STYLE — A Colorful Universe For a Wonderful Life',
+    title: 'ARG STYLE Pakistan — Contemporary Clothing & Footwear',
     description:
-      'GOTS & OCS certified organic clothing, footwear, and nursery essentials by ARG Style.',
+      'Shop men’s, women’s, and youth apparel in Pakistani Rupees (PKR) with fast nationwide delivery across Pakistan.',
     url: 'https://www.argstyle.com',
     siteName: 'ARG STYLE',
     type: 'website',
@@ -45,15 +45,15 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'ARG Style — GOTS & OCS Certified Organic Clothing & Nursery Essentials',
+        alt: 'ARG Style Pakistan — Contemporary Apparel & Footwear',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ARG STYLE — Organic Apparel, Footwear & Nursery Essentials',
+    title: 'ARG STYLE Pakistan — Contemporary Clothing & Footwear',
     description:
-      'GOTS & OCS certified organic clothing, knitwear, footwear, and multifunctional baby equipment by ARG Style.',
+      'Shop men’s, women’s, and youth clothing in PKR with nationwide delivery across Pakistan.',
     images: ['/og-image.png'],
   },
   icons: {
@@ -74,12 +74,12 @@ export const viewport: Viewport = {
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'ARG Style',
+  name: 'ARG Style Pakistan',
   url: 'https://www.argstyle.com',
   logo: 'https://www.argstyle.com/arg-style-logo.png',
   email: 'support@argstyle.com',
   description:
-    'GOTS & OCS certified organic children’s clothing, knitwear, footwear, and multifunctional nursery equipment.',
+    'Contemporary everyday clothing and footwear for men, women, and youth across Pakistan.',
 };
 
 const websiteSchema = {

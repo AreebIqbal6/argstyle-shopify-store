@@ -69,7 +69,7 @@ export default function CartPage() {
             Cart
           </h1>
           <Link
-            href="/collections/autumn-winter-26"
+            href="/collections/new-in"
             className="inline-block mt-2 text-[13px] font-light text-neutral-600 underline underline-offset-4 hover:text-black"
           >
             Continue shopping
@@ -93,7 +93,7 @@ export default function CartPage() {
               Your cart is currently empty.
             </p>
             <Link
-              href="/collections/autumn-winter-26"
+              href="/collections/new-in"
               className="inline-block px-7 py-3 text-[12px] font-semibold uppercase tracking-[0.24em] text-white rounded-[3px]"
               style={{ backgroundColor: '#7C94B4' }}
             >
@@ -116,7 +116,7 @@ export default function CartPage() {
                       <img
                         src={item.image}
                         alt={item.title}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover object-top"
                       />
                     </Link>
                     <div>
@@ -189,7 +189,7 @@ export default function CartPage() {
                   <span className="text-[18px] font-semibold">{formatPrice(cartSubtotal)}</span>
                 </div>
                 <p className="text-[12px] font-light text-neutral-500">
-                  Tax included. Shipping calculated at checkout.
+                  All taxes included. Free delivery across Pakistan on orders over Rs. 5,000.
                 </p>
                 {error && <p className="text-[12px] text-[#C20000]">{error}</p>}
                 <button

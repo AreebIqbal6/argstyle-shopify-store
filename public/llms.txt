@@ -1,15 +1,21 @@
-# ARG Style
+# ARG Style Pakistan
 
-> GOTS & OCS certified organic children's apparel, knitwear, footwear, and multifunctional nursery equipment crafted for color, comfort, and timeless durability.
+> Contemporary everyday clothing and footwear for men, women, and youth across Pakistan.
 
-## Key Storefront Routes
-- [Home](https://www.argstyle.com/)
-- [Autumn/Winter '26 Collection](https://www.argstyle.com/collections/autumn-winter-26)
-- [New In](https://www.argstyle.com/collections/new-in)
-- [Clothing](https://www.argstyle.com/collections/clothing)
-- [Shoes & Boots](https://www.argstyle.com/collections/shoes-boots)
-- [Multifunctional Baby Lift & Equipment](https://www.argstyle.com/collections/babynest-lifts)
-- [Archive Sale](https://www.argstyle.com/collections/archive-sale)
-- [Our Sustainable Choice](https://www.argstyle.com/pages/our-sustainable-choice)
-- [About ARG Style](https://www.argstyle.com/pages/about-us)
-- [Life With Kids Journal](https://www.argstyle.com/blogs/life-with-kids)
+## Store Details
+- Domain: https://www.argstyle.com
+- Region: Pakistan Only (PKR / Rs.)
+- Payments: Cash on Delivery (COD), JazzCash, Easypaisa, Visa, Mastercard, Raast / Bank Transfer
+- Couriers: TCS, Leopards Courier, PostEx, Trax
+- Free Shipping: Orders over Rs. 5,000 across Pakistan
+- Support: support@argstyle.com | +92 314 591 0161
+
+## Key Routes
+- /collections/new-in — New Arrivals
+- /collections/men — Men's Apparel
+- /collections/women — Women's Apparel
+- /collections/kids — Kids & Youth
+- /collections/shoes-and-boots — Footwear
+- /track-order — Live Order Tracking
+- /account — Customer Account & Order History
+- /admin — Store Owner Order Management Dashboard

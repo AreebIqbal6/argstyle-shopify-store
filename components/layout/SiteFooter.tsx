@@ -1,30 +1,21 @@
 'use client';
 
-import React, { useActionState, useState } from 'react';
+import React, { useActionState } from 'react';
 import Link from 'next/link';
-import { Mail, ChevronDown } from 'lucide-react';
-import { FOOTER_COLUMNS, CURRENCIES } from '@/lib/data/navigation';
-import { useStore } from '@/lib/context/store-context';
+import { Mail } from 'lucide-react';
+import { FOOTER_COLUMNS } from '@/lib/data/navigation';
 import { submitNewsletterAction } from '@/app/actions';
 
-const PAYMENT_METHODS = [
-  'AMEX',
-  'Apple Pay',
-  'Bancontact',
-  'Diners',
-  'G Pay',
-  'iDEAL',
-  'Klarna',
+const PAKISTAN_PAYMENT_METHODS = [
+  'Cash on Delivery',
+  'JazzCash',
+  'Easypaisa',
+  'Visa',
   'Mastercard',
-  'Maestro',
-  'Shop Pay',
-  'UnionPay',
-  'VISA',
+  'Raast / Bank Transfer',
 ];
 
 export function SiteFooter() {
-  const { currency, setCurrency } = useStore();
-  const [countryOpen, setCountryOpen] = useState(false);
   const [newsletterState, formAction, isPending] = useActionState(submitNewsletterAction, null);
 
   return (
@@ -35,7 +26,7 @@ export function SiteFooter() {
       <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
         {/* 5-Column Storefront Footer Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
-          {/* Col 1: Information */}
+          {/* Col 1: Shop */}
           <div>
             <h3 className="text-[11px] font-medium uppercase tracking-[0.25em] text-white mb-5">
               {FOOTER_COLUMNS.information.title}
@@ -54,7 +45,7 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          {/* Col 2: About Us */}
+          {/* Col 2: ARG Style */}
           <div>
             <h3 className="text-[11px] font-medium uppercase tracking-[0.25em] text-white mb-5">
               {FOOTER_COLUMNS.aboutUs.title}
@@ -73,7 +64,7 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          {/* Col 3: Customer Service */}
+          {/* Col 3: Customer Care */}
           <div>
             <h3 className="text-[11px] font-medium uppercase tracking-[0.25em] text-white mb-5">
               {FOOTER_COLUMNS.customerService.title}
@@ -92,13 +83,13 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          {/* Col 4: Sign Up To Our Newsletter + Social Icons */}
+          {/* Col 4: Newsletter + Social Icons */}
           <div>
             <h3 className="text-[11px] font-medium uppercase tracking-[0.25em] text-white mb-5">
               SIGN UP TO OUR NEWSLETTER
             </h3>
             <p className="text-[13px] font-light text-white/95 leading-relaxed mb-5">
-              Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.
+              Subscribe for new Pakistan drops, seasonal offers, and exclusive member deals.
             </p>
 
             <form action={formAction} className="relative border-b border-white/85 pb-2 mb-3">
@@ -133,7 +124,6 @@ export function SiteFooter() {
               </p>
             )}
 
-            {/* Social Icons Row */}
             <div className="flex items-center gap-4 mt-5 text-white">
               <a
                 href="https://www.instagram.com/"
@@ -160,17 +150,6 @@ export function SiteFooter() {
                 </svg>
               </a>
               <a
-                href="https://www.pinterest.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Pinterest"
-                className="hover:opacity-75 transition-opacity"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.18-5.01 1.18-5.01s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.41 0 .86-.55 2.15-.83 3.34-.24 1 .5 1.81 1.48 1.81 1.78 0 3.14-1.88 3.14-4.59 0-2.4-1.72-4.08-4.18-4.08-2.85 0-4.52 2.14-4.52 4.35 0 .86.33 1.78.75 2.28.08.1.09.19.07.29-.08.31-.25 1-.28 1.14-.04.18-.15.22-.34.13-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.63-6.06 3.48 0 6.18 2.48 6.18 5.79 0 3.46-2.18 6.24-5.21 6.24-1.02 0-1.97-.53-2.3-1.15l-.63 2.38c-.23.87-.84 1.97-1.25 2.64.94.29 1.94.45 2.98.45 5.52 0 10-4.48 10-10S17.52 2 12 2z" />
-                </svg>
-              </a>
-              <a
                 href="https://www.tiktok.com/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -181,86 +160,41 @@ export function SiteFooter() {
                   <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z" />
                 </svg>
               </a>
-              <a
-                href="https://www.linkedin.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="hover:opacity-75 transition-opacity"
-              >
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                </svg>
-              </a>
             </div>
           </div>
 
-          {/* Col 5: Brand Bio */}
+          {/* Col 5: Brand Bio (Pakistan Only) */}
           <div>
             <h3 className="text-[11px] font-medium uppercase tracking-[0.25em] text-white mb-5">
-              ARG STYLE
+              ARG STYLE PAKISTAN
             </h3>
             <p className="text-[13px] font-light text-white/95 leading-relaxed mb-4">
-              A colorful universe for a wonderful life
+              Contemporary everyday clothing and footwear for men, women, and youth.
             </p>
             <p className="text-[13px] font-light text-white/90 leading-relaxed">
-              ARG Style Organics
+              Nationwide Delivery Across Pakistan
               <br />
-              GOTS &amp; OCS Certified Apparel &amp; Nursery
+              TCS · Leopards · PostEx
               <br />
-              Worldwide Tracked Shipping
+              +92 314 591 0161
               <br />
               support@argstyle.com
             </p>
           </div>
         </div>
 
-        {/* Bottom Currency Selector + Payment Badges */}
-        <div className="mt-14 pt-8 flex flex-col items-center gap-5">
-          {/* Country / Currency Dropdown */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setCountryOpen((o) => !o)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-[12px] font-light text-white border border-white/40 rounded-[3px] hover:border-white transition-colors cursor-pointer"
-            >
-              <span>{currency.flag}</span>
-              <span>
-                {currency.country} ({currency.code} {currency.symbol.trim()})
-              </span>
-              <ChevronDown size={13} />
-            </button>
-
-            {countryOpen && (
-              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-60 max-h-64 overflow-y-auto bg-white text-[#1C1D1D] rounded-[3px] shadow-xl border border-[#E8E8E1] py-1 z-30">
-                {CURRENCIES.map((c) => (
-                  <button
-                    key={c.country}
-                    type="button"
-                    onClick={() => {
-                      setCurrency(c);
-                      setCountryOpen(false);
-                    }}
-                    className={`w-full text-left px-4 py-2 text-[12px] flex items-center gap-2 hover:bg-[#F5F5F5] cursor-pointer ${
-                      c.country === currency.country ? 'font-semibold bg-[#F5F5F5]' : 'font-light'
-                    }`}
-                  >
-                    <span>{c.flag}</span>
-                    <span>
-                      {c.country} ({c.code} {c.symbol.trim()})
-                    </span>
-                  </button>
-                ))}
-              </div>
-            )}
+        {/* Bottom Pakistan-Only Store Badge + Pakistani Payment Methods */}
+        <div className="mt-14 pt-8 border-t border-white/20 flex flex-col items-center gap-5">
+          <div className="inline-flex items-center gap-2 px-4 py-2 text-[12px] font-normal text-white border border-white/40 rounded-[3px]">
+            <span>🇵🇰</span>
+            <span>Pakistan (PKR · Rs.)</span>
           </div>
 
-          {/* Payment Method Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-1.5">
-            {PAYMENT_METHODS.map((pm) => (
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {PAKISTAN_PAYMENT_METHODS.map((pm) => (
               <span
                 key={pm}
-                className="inline-flex items-center justify-center px-2 py-1 min-w-[38px] h-[24px] rounded-[3px] bg-white text-[#1C1D1D] text-[9px] font-semibold tracking-tight shadow-xs"
+                className="inline-flex items-center justify-center px-3 py-1.5 h-[26px] rounded-[3px] bg-white text-[#1C1D1D] text-[10px] font-semibold tracking-tight shadow-xs"
               >
                 {pm}
               </span>
@@ -268,7 +202,7 @@ export function SiteFooter() {
           </div>
 
           <p className="text-[11px] font-light text-white/85">
-            © {new Date().getFullYear()} ARG Style. All rights reserved.
+            © {new Date().getFullYear()} ARG Style Pakistan. All rights reserved.
           </p>
         </div>
       </div>

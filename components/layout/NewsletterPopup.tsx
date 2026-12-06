@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useActionState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import { X, Sparkles } from 'lucide-react';
 import { useStore } from '@/lib/context/store-context';
@@ -9,6 +10,12 @@ import { submitNewsletterAction } from '@/app/actions';
 const EASE_OUT_EXPO: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 export function NewsletterPopup() {
+  const pathname = usePathname();
+  const hideFloatingPill =
+    pathname?.startsWith('/checkout') ||
+    pathname?.startsWith('/admin') ||
+    pathname?.startsWith('/account') ||
+    pathname?.startsWith('/track-order');
   const {
     isNewsletterOpen,
     openNewsletter,
@@ -30,7 +37,7 @@ export function NewsletterPopup() {
   return (
     <>
       {/* Refined Nordic Pill Teaser (Unobtrusive on desktop, tucked cleanly away on small mobile so it never overlaps cards) */}
-      {showNewsletterPill && !isNewsletterOpen && (
+      {showNewsletterPill && !isNewsletterOpen && !hideFloatingPill && (
         <div className="hidden sm:inline-flex fixed bottom-5 left-5 z-30 items-center rounded-full bg-white/96 backdrop-blur-md border border-[#E8E8E1] shadow-[0_10px_28px_-10px_rgba(28,29,29,0.2)] overflow-hidden">
           <button
             type="button"
@@ -85,11 +92,11 @@ export function NewsletterPopup() {
               {/* Left Editorial Photo */}
               <div className="hidden md:block relative min-h-[420px] bg-[#FAF9F7]">
                 <img
-                  src="/catalog/hero-2.jpg"
-                  alt="ARG Style organic autumn collection"
+                  src="/catalog/arg-men-sweatshirt.jpg"
+                  alt="ARG Style Pakistan apparel collection"
                   width={780}
                   height={840}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
 
@@ -102,7 +109,7 @@ export function NewsletterPopup() {
                   </span>
                 </h2>
                 <p className="text-[13px] font-light text-neutral-700 mt-3 mb-7">
-                  Receive seasonal lookbooks, organic drop alerts, and subscriber-only invitations.
+                  Receive new arrival alerts, seasonal lookbooks, and subscriber-only offers across Pakistan.
                 </p>
 
                 {state?.success ? (

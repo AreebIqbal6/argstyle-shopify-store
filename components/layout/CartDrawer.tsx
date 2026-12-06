@@ -21,7 +21,6 @@ export function CartDrawer() {
     updateQuantity,
     removeItem,
     clearCart,
-    currency,
     formatPrice,
   } = useStore();
   const [checkingOut, setCheckingOut] = useState(false);
@@ -45,13 +44,13 @@ export function CartDrawer() {
     };
   }, [isCartOpen, closeCart]);
 
-  const freeShippingThreshold = 150;
-  const remainingEur = Math.max(0, freeShippingThreshold - cartSubtotal);
-  const convertedSubtotal = Number((cartSubtotal * currency.rate).toFixed(currency.code === 'PKR' ? 0 : 2));
-  const convertedRemaining = Number((remainingEur * currency.rate).toFixed(currency.code === 'PKR' ? 0 : 2));
+  const freeShippingThreshold = 5000;
+  const remainingPkr = Math.max(0, freeShippingThreshold - cartSubtotal);
+  const convertedSubtotal = Math.round(cartSubtotal);
+  const convertedRemaining = Math.round(remainingPkr);
   const numberFormat = {
-    minimumFractionDigits: currency.code === 'PKR' ? 0 : 2,
-    maximumFractionDigits: currency.code === 'PKR' ? 0 : 2,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
   };
 
   const handleCheckout = async () => {
@@ -130,22 +129,22 @@ export function CartDrawer() {
             {/* Free shipping progress with NumberFlow rolling amount */}
             {cart.length > 0 && (
               <div className="px-6 py-3.5 bg-[#FAF9F7] border-b border-[#E8E8E1] text-[12px] text-center">
-                {remainingEur === 0 ? (
+                {remainingPkr === 0 ? (
                   <span className="text-[#2E7D4B] font-medium">
-                    You have unlocked complimentary worldwide shipping
+                    You have unlocked FREE delivery across Pakistan
                   </span>
                 ) : (
                   <span className="tabular-nums">
                     Add{' '}
                     <strong className="font-semibold">
-                      {currency.symbol}
+                      Rs.{' '}
                       <NumberFlow
                         value={convertedRemaining}
-                        locales={currency.format === 'eu' ? 'de-DE' : 'en-US'}
+                        locales="en-PK"
                         format={numberFormat}
                       />
                     </strong>{' '}
-                    more for free shipping
+                    more for free delivery across Pakistan
                   </span>
                 )}
                 <div className="w-full h-1 bg-[#E8E8E1] rounded-full mt-2.5 overflow-hidden">
@@ -153,7 +152,7 @@ export function CartDrawer() {
                     className="h-full transition-[width] duration-300 ease-out rounded-full"
                     style={{
                       width: `${Math.min(100, (cartSubtotal / freeShippingThreshold) * 100)}%`,
-                      backgroundColor: remainingEur === 0 ? '#2E7D4B' : '#7C94B4',
+                      backgroundColor: remainingPkr === 0 ? '#2E7D4B' : '#7C94B4',
                     }}
                   />
                 </div>
@@ -193,12 +192,12 @@ export function CartDrawer() {
                     Your shopping bag is currently empty.
                   </p>
                   <Link
-                    href="/collections/autumn-winter-26"
+                    href="/collections/new-in"
                     onClick={closeCart}
                     className="btn-tactile inline-block px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-white rounded-[3px]"
                     style={{ backgroundColor: '#7C94B4' }}
                   >
-                    Explore Autumn/Winter ’26
+                    Explore New Arrivals
                   </Link>
                 </div>
               ) : (
@@ -215,7 +214,7 @@ export function CartDrawer() {
                           alt={item.title}
                           width={160}
                           height={192}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover object-top"
                         />
                       </Link>
                       <div className="flex-1 min-w-0 flex flex-col justify-between">
@@ -281,16 +280,16 @@ export function CartDrawer() {
                 <div className="flex items-center justify-between text-[13px]">
                   <span className="uppercase tracking-[0.18em] font-medium">Subtotal</span>
                   <span className="tabular-nums text-[16px] font-medium text-[#141413]">
-                    {currency.symbol}
+                    Rs.{' '}
                     <NumberFlow
                       value={convertedSubtotal}
-                      locales={currency.format === 'eu' ? 'de-DE' : 'en-US'}
+                      locales="en-PK"
                       format={numberFormat}
                     />
                   </span>
                 </div>
                 <p className="text-[11px] text-neutral-500">
-                  Tax included. Shipping and discount codes calculated at checkout.
+                  All taxes included. Delivery &amp; promo codes calculated at checkout.
                 </p>
                 {checkoutError && (
                   <p className="text-[12px] text-[#C20000]">{checkoutError}</p>

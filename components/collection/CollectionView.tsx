@@ -18,7 +18,7 @@ export function CollectionView({
   const [selectedColors, setSelectedColors] = useState<string[]>([]);
   const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
   const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
-  const [maxPrice, setMaxPrice] = useState<number>(200);
+  const [maxPrice, setMaxPrice] = useState<number>(15000);
   const [sortBy, setSortBy] = useState<SortKey>('featured');
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
     color: false,
@@ -67,13 +67,13 @@ export function CollectionView({
     selectedColors.length > 0 ||
     selectedSizes.length > 0 ||
     selectedTypes.length > 0 ||
-    maxPrice < 200;
+    maxPrice < 15000;
 
   const clearAllFilters = () => {
     setSelectedColors([]);
     setSelectedSizes([]);
     setSelectedTypes([]);
-    setMaxPrice(200);
+    setMaxPrice(15000);
   };
 
   const renderFilterSidebar = () => (
@@ -191,16 +191,16 @@ export function CollectionView({
           <div className="mt-4 space-y-2">
             <input
               type="range"
-              min={25}
-              max={200}
-              step={5}
+              min={1000}
+              max={15000}
+              step={500}
               value={maxPrice}
               onChange={(e) => setMaxPrice(Number(e.target.value))}
               className="w-full accent-[#7C94B4]"
             />
-            <div className="flex justify-between text-[11px] text-neutral-600">
-              <span>€25</span>
-              <span>Up to €{maxPrice}</span>
+            <div className="flex justify-between text-[11px] text-neutral-600 tabular-nums">
+              <span>Rs. 1,000</span>
+              <span>Up to Rs. {maxPrice.toLocaleString('en-PK')}</span>
             </div>
           </div>
         )}
@@ -314,13 +314,13 @@ export function CollectionView({
                   <X size={11} />
                 </button>
               ))}
-              {maxPrice < 200 && (
+              {maxPrice < 15000 && (
                 <button
                   type="button"
-                  onClick={() => setMaxPrice(200)}
+                  onClick={() => setMaxPrice(15000)}
                   className="btn-tactile inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] bg-[#FAF9F7] border border-[#E8E8E1] text-[#1C1D1D] hover:border-[#7C94B4] cursor-pointer"
                 >
-                  <span>Under €{maxPrice}</span>
+                  <span>Under Rs. {maxPrice.toLocaleString('en-PK')}</span>
                   <X size={11} />
                 </button>
               )}

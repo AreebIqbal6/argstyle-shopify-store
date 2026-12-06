@@ -40,7 +40,7 @@ export function ProductCard({
             alt={product.title}
             width={600}
             height={900}
-            className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
           />
           {secondaryImg !== primaryImg && (
             <img
@@ -48,7 +48,7 @@ export function ProductCard({
               alt={`${product.title} alternate view`}
               width={600}
               height={900}
-              className="product-card-img-secondary absolute inset-0 w-full h-full object-cover object-center"
+              className="product-card-img-secondary absolute inset-0 w-full h-full object-cover object-top"
             />
           )}
         </Link>

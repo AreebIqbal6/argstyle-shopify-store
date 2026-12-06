@@ -2,8 +2,8 @@
 
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 import { toast } from 'sonner';
-import type { CartItem, CurrencyConfig, Product } from '@/lib/types';
-import { CURRENCIES } from '@/lib/data/navigation';
+import type { CartItem, CurrencyConfig, Product, PublicUser } from '@/lib/types';
+import { PAKISTAN_CURRENCY } from '@/lib/data/navigation';
 
 interface AddToCartOptions {
   openDrawer?: boolean;
@@ -21,8 +21,7 @@ interface StoreContextValue {
   removeItem: (key: string) => void;
   clearCart: () => void;
   currency: CurrencyConfig;
-  setCurrency: (currency: CurrencyConfig) => void;
-  formatPrice: (eurAmount: number) => string;
+  formatPrice: (pkrAmount: number) => string;
   isSearchOpen: boolean;
   openSearch: () => void;
   closeSearch: () => void;
@@ -34,13 +33,16 @@ interface StoreContextValue {
   recentlyViewed: string[];
   trackRecentlyViewed: (handle: string) => void;
   allProducts: Product[];
+  user: PublicUser | null;
+  authLoading: boolean;
+  refreshUser: () => Promise<void>;
+  setUser: (u: PublicUser | null) => void;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
 
-const CART_STORAGE_KEY = 'argstyle_cart_v1';
-const RECENT_STORAGE_KEY = 'argstyle_recent_v1';
-const CURRENCY_STORAGE_KEY = 'argstyle_currency_v1';
+const CART_STORAGE_KEY = 'argstyle_cart_pk_v2';
+const RECENT_STORAGE_KEY = 'argstyle_recent_pk_v2';
 
 export function StoreProvider({
   children,
@@ -54,9 +56,26 @@ export function StoreProvider({
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isNewsletterOpen, setIsNewsletterOpen] = useState(false);
   const [showNewsletterPill, setShowNewsletterPill] = useState(true);
-  const [currency, setCurrencyState] = useState<CurrencyConfig>(CURRENCIES[0]);
   const [recentlyViewed, setRecentlyViewed] = useState<string[]>([]);
   const [hydrated, setHydrated] = useState(false);
+  const [user, setUser] = useState<PublicUser | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+
+  const refreshUser = useCallback(async () => {
+    try {
+      const res = await fetch('/api/auth/me', { cache: 'no-store' });
+      if (res.ok) {
+        const data = (await res.json()) as { user?: PublicUser | null };
+        setUser(data.user ?? null);
+      } else {
+        setUser(null);
+      }
+    } catch {
+      setUser(null);
+    } finally {
+      setAuthLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     try {
@@ -70,16 +89,12 @@ export function StoreProvider({
         const parsedRecent = JSON.parse(savedRecent);
         if (Array.isArray(parsedRecent)) setRecentlyViewed(parsedRecent);
       }
-      const savedCurrency = localStorage.getItem(CURRENCY_STORAGE_KEY);
-      if (savedCurrency) {
-        const found = CURRENCIES.find((c) => c.country === savedCurrency);
-        if (found) setCurrencyState(found);
-      }
     } catch {
       // Ignore storage read errors in restricted browsers
     }
     setHydrated(true);
-  }, []);
+    refreshUser();
+  }, [refreshUser]);
 
   // Global Cmd+K / Ctrl+K shortcut for instant product search
   useEffect(() => {
@@ -102,33 +117,13 @@ export function StoreProvider({
     }
   }, [cart, hydrated]);
 
-  const setCurrency = useCallback((next: CurrencyConfig) => {
-    setCurrencyState(next);
-    toast.success(`Currency updated to ${next.country} (${next.code})`);
-    try {
-      localStorage.setItem(CURRENCY_STORAGE_KEY, next.country);
-    } catch {
-      // Ignore
-    }
+  const formatPrice = useCallback((pkrAmount: number) => {
+    return `Rs. ${Math.round(pkrAmount).toLocaleString('en-PK')}`;
   }, []);
-
-  const formatPrice = useCallback(
-    (eurAmount: number) => {
-      const converted = eurAmount * currency.rate;
-      if (currency.format === 'eu') {
-        return `${currency.symbol}${converted.toFixed(2).replace('.', ',')}`;
-      }
-      if (currency.code === 'PKR') {
-        return `${currency.symbol}${Math.round(converted).toLocaleString('en-US')}`;
-      }
-      return `${currency.symbol}${converted.toFixed(2)}`;
-    },
-    [currency]
-  );
 
   const addToCart = useCallback(
     (product: Product, size?: string, quantity = 1, options?: AddToCartOptions) => {
-      const chosenSize = size || product.sizes[0] || 'One Size';
+      const chosenSize = size || product.sizes[0] || 'Standard';
       const matchedVariant =
         product.variants.find((v) => v.size === chosenSize) || product.variants[0];
       const variantId = matchedVariant?.id || product.id;
@@ -152,7 +147,7 @@ export function StoreProvider({
             size: chosenSize,
             color: product.colorName,
             price: matchedVariant?.price ?? product.price,
-            image: product.images[0] || '/catalog/hero-1.jpg',
+            image: product.images[0] || '/catalog/arg-men-sweatshirt.jpg',
             quantity,
             isShopifyLive: product.isShopifyLive,
           },
@@ -228,8 +223,7 @@ export function StoreProvider({
       updateQuantity,
       removeItem,
       clearCart,
-      currency,
-      setCurrency,
+      currency: PAKISTAN_CURRENCY,
       formatPrice,
       isSearchOpen,
       openSearch: () => setIsSearchOpen(true),
@@ -242,6 +236,10 @@ export function StoreProvider({
       recentlyViewed,
       trackRecentlyViewed,
       allProducts: initialProducts,
+      user,
+      authLoading,
+      refreshUser,
+      setUser,
     }),
     [
       cart,
@@ -252,8 +250,6 @@ export function StoreProvider({
       updateQuantity,
       removeItem,
       clearCart,
-      currency,
-      setCurrency,
       formatPrice,
       isSearchOpen,
       isNewsletterOpen,
@@ -261,6 +257,9 @@ export function StoreProvider({
       recentlyViewed,
       trackRecentlyViewed,
       initialProducts,
+      user,
+      authLoading,
+      refreshUser,
     ]
   );
 

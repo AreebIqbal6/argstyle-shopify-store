@@ -10,39 +10,51 @@ interface HeroSlide {
   title: string;
   ctaLabel: string;
   href: string;
-  image: string;
+  images: string[];
   ctaBg: string;
   ctaColor: string;
 }
 
 const HERO_SLIDES: HeroSlide[] = [
   {
-    id: 'autumn-in',
-    subtitle: 'NEW IN · GOTS ORGANIC',
-    title: 'AUTUMN COLLECTION',
-    ctaLabel: 'DISCOVER NOW',
-    href: '/collections/autumn-winter-26',
-    image: '/catalog/hero-1.jpg',
-    ctaBg: '#6E4235',
+    id: 'arg-signature',
+    subtitle: 'NEW ARRIVALS · PAKISTAN',
+    title: 'ARG SIGNATURE COLLECTION',
+    ctaLabel: 'SHOP NEW ARRIVALS',
+    href: '/collections/new-in',
+    images: [
+      '/catalog/arg-men-sweatshirt.jpg',
+      '/catalog/arg-youth-tee-white.jpg',
+      '/catalog/arg-boys-flannel-set.jpg',
+    ],
+    ctaBg: '#141413',
     ctaColor: '#FFFFFF',
   },
   {
-    id: 'autumn-drop',
-    subtitle: 'NEW DROP · KNITWEAR & DENIM',
-    title: 'AUTUMN COLLECTION',
-    ctaLabel: 'SHOP THE DROP',
-    href: '/collections/autumn-winter-26',
-    image: '/catalog/hero-2.jpg',
-    ctaBg: '#FFBCD6',
-    ctaColor: '#141413',
+    id: 'men-women-layers',
+    subtitle: 'MEN · WOMEN · YOUTH',
+    title: 'EVERYDAY LAYERS & DENIM',
+    ctaLabel: 'EXPLORE CLOTHING',
+    href: '/collections/all',
+    images: [
+      '/catalog/p-jacket-1.jpg',
+      '/catalog/p-balloon-denim-1.jpg',
+      '/catalog/p-denim-shirt-1.jpg',
+    ],
+    ctaBg: '#7C94B4',
+    ctaColor: '#FFFFFF',
   },
   {
-    id: 'celebration',
-    subtitle: 'LIMITED CAPSULE',
-    title: 'CELEBRATION',
-    ctaLabel: 'EXPLORE CAPSULE',
-    href: '/collections/new-in',
-    image: '/catalog/hero-3.jpg',
+    id: 'seasonal-capsule',
+    subtitle: 'FREE DELIVERY OVER RS. 5,000',
+    title: 'SEASONAL ESSENTIALS',
+    ctaLabel: 'SHOP BESTSELLERS',
+    href: '/collections/bestsellers',
+    images: [
+      '/catalog/p-boots-brown-1.jpg',
+      '/catalog/p-sweater-navy-1.jpg',
+      '/catalog/p-hoodie-grey-1.jpg',
+    ],
     ctaBg: '#FFFFFF',
     ctaColor: '#141413',
   },
@@ -73,7 +85,7 @@ export function HeroSlideshow() {
       aria-label="Featured Seasonal Collections"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full h-[540px] sm:h-[610px] lg:h-[680px] overflow-hidden bg-[#D8D3CC] group"
+      className="relative w-full h-[540px] sm:h-[610px] lg:h-[680px] overflow-hidden bg-[#1C1D1D] group"
     >
       {HERO_SLIDES.map((slide, idx) => {
         const isActive = idx === activeIdx;
@@ -85,18 +97,28 @@ export function HeroSlideshow() {
               isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
             }`}
           >
-            <img
-              src={slide.image}
-              alt={`${slide.title} — ARG Style organic kids collection`}
-              width={1920}
-              height={1080}
-              fetchPriority={idx === 0 ? 'high' : undefined}
-              className={`w-full h-full object-cover object-center transition-transform duration-[6500ms] ease-out ${
-                isActive ? 'scale-100' : 'scale-[1.04]'
-              }`}
-            />
-            {/* Bottom gradient scrim for legible overlay text */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/48 via-black/14 to-transparent" />
+            <div className="w-full h-full grid grid-cols-1 sm:grid-cols-3 gap-0.5 bg-[#141413]">
+              {slide.images.map((imgSrc, panelIdx) => (
+                <div
+                  key={`${slide.id}-${panelIdx}`}
+                  className={`relative w-full h-full overflow-hidden ${
+                    panelIdx > 0 ? 'hidden sm:block' : 'block'
+                  }`}
+                >
+                  <img
+                    src={imgSrc}
+                    alt={`${slide.title} look ${panelIdx + 1} — ARG Style Pakistan`}
+                    width={960}
+                    height={1200}
+                    fetchPriority={idx === 0 && panelIdx === 0 ? 'high' : undefined}
+                    className={`w-full h-full object-cover object-top transition-transform duration-[6500ms] ease-out ${
+                      isActive ? 'scale-100' : 'scale-[1.04]'
+                    }`}
+                  />
+                </div>
+              ))}
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/72 via-black/22 to-black/10" />
           </div>
         );
       })}

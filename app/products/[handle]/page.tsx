@@ -66,8 +66,8 @@ export default async function ProductPage({
     offers: {
       '@type': 'Offer',
       url: `https://www.argstyle.com/products/${product.handle}`,
-      priceCurrency: 'EUR',
-      price: product.price.toFixed(2),
+      priceCurrency: 'PKR',
+      price: Math.round(product.price).toString(),
       availability: 'https://schema.org/InStock',
     },
   };

@@ -16,25 +16,6 @@ export function isShopifyConfigured(): boolean {
   );
 }
 
-/**
- * Checks whether the connected Shopify store still has its storefront password
- * gate enabled (which causes Shopify to redirect checkout links to /password).
- */
-export async function isShopifyPasswordProtected(): Promise<boolean> {
-  if (!isShopifyConfigured() || !domain) return true;
-  try {
-    const res = await fetch(`https://${domain}/`, {
-      method: 'HEAD',
-      redirect: 'manual',
-      cache: 'no-store',
-    });
-    const location = res.headers.get('location') || '';
-    return res.status >= 300 && res.status < 400 && location.includes('/password');
-  } catch {
-    return false;
-  }
-}
-
 interface ShopifyGraphQLResponse<T> {
   data?: T;
   errors?: Array<{ message: string }>;
@@ -127,8 +108,8 @@ function normalizeShopifyProduct(node: ShopifyProductNode): Product {
     const parsedCompare = v.compareAtPrice?.amount ? parseFloat(v.compareAtPrice.amount) : undefined;
     return {
       id: v.id,
-      title: v.title || 'One Size',
-      size: sizeOpt || (v.title !== 'Default Title' ? v.title : 'One Size'),
+      title: v.title || 'Standard',
+      size: sizeOpt || (v.title !== 'Default Title' ? v.title : 'Standard'),
       color: colorOpt || 'Signature',
       price: Number.isFinite(parsedPrice) ? parsedPrice : 0,
       compareAtPrice: parsedCompare && parsedCompare > parsedPrice ? parsedCompare : undefined,
@@ -141,8 +122,8 @@ function normalizeShopifyProduct(node: ShopifyProductNode): Product {
   const compareAt = variants[0]?.compareAtPrice;
   const sizes = Array.from(new Set(variants.map((v) => v.size)));
   const outOfStockSizes = variants.filter((v) => !v.available).map((v) => v.size);
-  const collectionHandles = node.collections?.edges.map((e) => e.node.handle) || ['all', 'autumn-winter-26'];
-  const colorFromTitle = node.title.includes(' - ') ? node.title.split(' - ').pop()!.trim() : 'Nordic Tone';
+  const collectionHandles = node.collections?.edges.map((e) => e.node.handle) || ['all'];
+  const colorFromTitle = node.title.includes(' - ') ? node.title.split(' - ').pop()!.trim() : 'Signature';
 
   return {
     id: node.id,
@@ -153,24 +134,21 @@ function normalizeShopifyProduct(node: ShopifyProductNode): Product {
     price: basePrice,
     compareAtPrice: compareAt,
     productType: node.productType || 'Clothing',
-    material: 'Organic Cotton',
-    collections: Array.from(new Set(['all', 'autumn-winter-26', ...collectionHandles])),
+    material: 'Combed Cotton',
+    collections: Array.from(new Set(['all', ...collectionHandles])),
     tags: node.tags || [],
-    images: images.length > 0 ? images : ['/catalog/p-vest-1.jpg'],
-    sizes: sizes.length > 0 ? sizes : ['One Size'],
+    images: images.length > 0 ? images : ['/catalog/arg-men-sweatshirt.jpg'],
+    sizes: sizes.length > 0 ? sizes : ['Standard'],
     outOfStockSizes,
     variants,
     description:
       node.description ||
-      'Crafted from GOTS-certified organic textiles with soft seams, breathable yarns, and enduring Scandinavian design.',
-    materialsDetail: '100% GOTS-Certified Organic Cotton',
+      'Crafted from breathable combed cotton fabrics for lasting comfort and crisp everyday wear.',
+    materialsDetail: '100% COMBED COTTON',
     cleaningInstructions:
       'Machine wash at 30°C • Wash inside out • Do not bleach • Iron on low heat on reverse • Wash with similar colours',
-    sizeGuideNote:
-      'Select size according to height in cm. All measurements follow standard European organic childrenswear sizing.',
-    certification: 'GOTS - ORGANIC — Certified Transparent Value Chain',
-    countryOfOrigin: 'Responsibly crafted in GOTS-certified partner facilities',
-    sustainabilityBadges: ['pure-organic', 'ecological', 'flexibility', 'breathable', 'non-toxic'],
+    sizeGuideNote: 'Standard relaxed fit. Size up for a looser silhouette.',
+    countryOfOrigin: 'Designed & Crafted in Pakistan',
     quickAddMode: sizes.length > 1 ? 'sizes' : 'single',
     isShopifyLive: true,
   };
@@ -247,54 +225,8 @@ export async function getShopifyProducts(limit = 50): Promise<Product[]> {
     const normalized = data.products.edges.map(({ node }) => normalizeShopifyProduct(node));
     cachedShopifyProducts = { data: normalized, fetchedAt: Date.now() };
     return normalized;
-  } catch (err) {
-    console.warn('Shopify Storefront fetch fallback active:', err instanceof Error ? err.message : err);
+  } catch {
     cachedShopifyProducts = { data: [], fetchedAt: Date.now() };
     return [];
   }
-}
-
-export async function createCart(
-  lines: Array<{ merchandiseId: string; quantity: number }>
-): Promise<string | null> {
-  if (!isShopifyConfigured() || lines.length === 0) {
-    return null;
-  }
-
-  const validShopifyLines = lines.filter((l) => l.merchandiseId.startsWith('gid://shopify/'));
-  if (validShopifyLines.length === 0) {
-    return null;
-  }
-
-  const query = `
-    mutation cartCreate($input: CartInput!) {
-      cartCreate(input: $input) {
-        cart {
-          id
-          checkoutUrl
-        }
-        userErrors {
-          field
-          message
-        }
-      }
-    }
-  `;
-
-  const data = await shopifyFetch<{
-    cartCreate: {
-      cart?: { id: string; checkoutUrl: string };
-      userErrors?: Array<{ message: string }>;
-    };
-  }>({
-    query,
-    variables: { input: { lines: validShopifyLines } },
-    revalidate: 0,
-  });
-
-  if (data.cartCreate?.userErrors && data.cartCreate.userErrors.length > 0) {
-    throw new Error(data.cartCreate.userErrors[0].message);
-  }
-
-  return data.cartCreate?.cart?.checkoutUrl || null;
 }
