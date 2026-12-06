@@ -1,8 +1,13 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
+import { toast } from 'sonner';
 import type { CartItem, CurrencyConfig, Product } from '@/lib/types';
 import { CURRENCIES } from '@/lib/data/navigation';
+
+interface AddToCartOptions {
+  openDrawer?: boolean;
+}
 
 interface StoreContextValue {
   cart: CartItem[];
@@ -11,7 +16,7 @@ interface StoreContextValue {
   isCartOpen: boolean;
   openCart: () => void;
   closeCart: () => void;
-  addToCart: (product: Product, size?: string, quantity?: number) => void;
+  addToCart: (product: Product, size?: string, quantity?: number, options?: AddToCartOptions) => void;
   updateQuantity: (key: string, quantity: number) => void;
   removeItem: (key: string) => void;
   clearCart: () => void;
@@ -76,6 +81,18 @@ export function StoreProvider({
     setHydrated(true);
   }, []);
 
+  // Global Cmd+K / Ctrl+K shortcut for instant product search
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   useEffect(() => {
     if (!hydrated) return;
     try {
@@ -87,6 +104,7 @@ export function StoreProvider({
 
   const setCurrency = useCallback((next: CurrencyConfig) => {
     setCurrencyState(next);
+    toast.success(`Currency updated to ${next.country} (${next.code})`);
     try {
       localStorage.setItem(CURRENCY_STORAGE_KEY, next.country);
     } catch {
@@ -108,39 +126,54 @@ export function StoreProvider({
     [currency]
   );
 
-  const addToCart = useCallback((product: Product, size?: string, quantity = 1) => {
-    const chosenSize = size || product.sizes[0] || 'One Size';
-    const matchedVariant =
-      product.variants.find((v) => v.size === chosenSize) || product.variants[0];
-    const variantId = matchedVariant?.id || product.id;
-    const key = `${product.handle}__${chosenSize}`;
+  const addToCart = useCallback(
+    (product: Product, size?: string, quantity = 1, options?: AddToCartOptions) => {
+      const chosenSize = size || product.sizes[0] || 'One Size';
+      const matchedVariant =
+        product.variants.find((v) => v.size === chosenSize) || product.variants[0];
+      const variantId = matchedVariant?.id || product.id;
+      const key = `${product.handle}__${chosenSize}`;
 
-    setCart((prev) => {
-      const existing = prev.find((item) => item.key === key);
-      if (existing) {
-        return prev.map((item) =>
-          item.key === key ? { ...item, quantity: item.quantity + quantity } : item
-        );
+      setCart((prev) => {
+        const existing = prev.find((item) => item.key === key);
+        if (existing) {
+          return prev.map((item) =>
+            item.key === key ? { ...item, quantity: item.quantity + quantity } : item
+          );
+        }
+        return [
+          ...prev,
+          {
+            key,
+            productId: product.id,
+            variantId,
+            handle: product.handle,
+            title: product.title,
+            size: chosenSize,
+            color: product.colorName,
+            price: matchedVariant?.price ?? product.price,
+            image: product.images[0] || '/catalog/hero-1.jpg',
+            quantity,
+            isShopifyLive: product.isShopifyLive,
+          },
+        ];
+      });
+
+      const shouldOpenDrawer = options?.openDrawer ?? true;
+      if (shouldOpenDrawer) {
+        setIsCartOpen(true);
+      } else {
+        toast.success(`Added ${product.title}`, {
+          description: `Size ${chosenSize} · Qty ${quantity}`,
+          action: {
+            label: 'View Bag',
+            onClick: () => setIsCartOpen(true),
+          },
+        });
       }
-      return [
-        ...prev,
-        {
-          key,
-          productId: product.id,
-          variantId,
-          handle: product.handle,
-          title: product.title,
-          size: chosenSize,
-          color: product.colorName,
-          price: matchedVariant?.price ?? product.price,
-          image: product.images[0] || '/catalog/hero-1.jpg',
-          quantity,
-          isShopifyLive: product.isShopifyLive,
-        },
-      ];
-    });
-    setIsCartOpen(true);
-  }, []);
+    },
+    []
+  );
 
   const updateQuantity = useCallback((key: string, quantity: number) => {
     if (quantity <= 0) {
@@ -154,6 +187,7 @@ export function StoreProvider({
 
   const removeItem = useCallback((key: string) => {
     setCart((prev) => prev.filter((item) => item.key !== key));
+    toast('Item removed from bag');
   }, []);
 
   const clearCart = useCallback(() => {

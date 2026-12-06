@@ -1,0 +1,15 @@
+# ARG Style
+
+> GOTS & OCS certified organic children's apparel, knitwear, footwear, and multifunctional nursery equipment crafted for color, comfort, and timeless durability.
+
+## Key Storefront Routes
+- [Home](https://www.argstyle.com/)
+- [Autumn/Winter '26 Collection](https://www.argstyle.com/collections/autumn-winter-26)
+- [New In](https://www.argstyle.com/collections/new-in)
+- [Clothing](https://www.argstyle.com/collections/clothing)
+- [Shoes & Boots](https://www.argstyle.com/collections/shoes-boots)
+- [Multifunctional Baby Lift & Equipment](https://www.argstyle.com/collections/babynest-lifts)
+- [Archive Sale](https://www.argstyle.com/collections/archive-sale)
+- [Our Sustainable Choice](https://www.argstyle.com/pages/our-sustainable-choice)
+- [About ARG Style](https://www.argstyle.com/pages/about-us)
+- [Life With Kids Journal](https://www.argstyle.com/blogs/life-with-kids)

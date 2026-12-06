@@ -1,0 +1,21 @@
+{
+  "name": "ARG Style",
+  "short_name": "ARG Style",
+  "description": "GOTS & OCS certified organic children's clothing, footwear, and multifunctional nursery equipment.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#7C94B4",
+  "icons": [
+    {
+      "src": "/apple-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-light-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}

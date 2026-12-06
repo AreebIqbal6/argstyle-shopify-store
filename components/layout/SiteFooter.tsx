@@ -206,7 +206,9 @@ export function SiteFooter() {
             <p className="text-[13px] font-light text-white/90 leading-relaxed">
               ARG Style Organics
               <br />
-              Millat Road, Faisalabad &amp; Riyadh Studio
+              GOTS &amp; OCS Certified Apparel &amp; Nursery
+              <br />
+              Worldwide Tracked Shipping
               <br />
               support@argstyle.com
             </p>

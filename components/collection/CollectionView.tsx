@@ -258,8 +258,8 @@ export function CollectionView({
                 <SlidersHorizontal size={14} />
                 <span>Filter</span>
               </button>
-              <span className="text-[13px] font-light text-[#1C1D1D]">
-                {filteredProducts.length} products
+              <span className="tabular-nums text-[13px] font-light text-[#1C1D1D]">
+                {filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'}
               </span>
             </div>
 
@@ -277,6 +277,62 @@ export function CollectionView({
               </select>
             </div>
           </div>
+
+          {/* Active Filter Pills Strip */}
+          {hasFilters && (
+            <div className="flex flex-wrap items-center gap-2 mb-6">
+              {selectedColors.map((c) => (
+                <button
+                  key={`c-${c}`}
+                  type="button"
+                  onClick={() => toggleItem(c, setSelectedColors)}
+                  className="btn-tactile inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] bg-[#FAF9F7] border border-[#E8E8E1] text-[#1C1D1D] hover:border-[#7C94B4] cursor-pointer"
+                >
+                  <span>Color: {c}</span>
+                  <X size={11} />
+                </button>
+              ))}
+              {selectedSizes.map((s) => (
+                <button
+                  key={`s-${s}`}
+                  type="button"
+                  onClick={() => toggleItem(s, setSelectedSizes)}
+                  className="btn-tactile inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] bg-[#FAF9F7] border border-[#E8E8E1] text-[#1C1D1D] hover:border-[#7C94B4] cursor-pointer"
+                >
+                  <span>Size: {s}</span>
+                  <X size={11} />
+                </button>
+              ))}
+              {selectedTypes.map((t) => (
+                <button
+                  key={`t-${t}`}
+                  type="button"
+                  onClick={() => toggleItem(t, setSelectedTypes)}
+                  className="btn-tactile inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] bg-[#FAF9F7] border border-[#E8E8E1] text-[#1C1D1D] hover:border-[#7C94B4] cursor-pointer"
+                >
+                  <span>{t}</span>
+                  <X size={11} />
+                </button>
+              ))}
+              {maxPrice < 200 && (
+                <button
+                  type="button"
+                  onClick={() => setMaxPrice(200)}
+                  className="btn-tactile inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] bg-[#FAF9F7] border border-[#E8E8E1] text-[#1C1D1D] hover:border-[#7C94B4] cursor-pointer"
+                >
+                  <span>Under €{maxPrice}</span>
+                  <X size={11} />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={clearAllFilters}
+                className="text-[11px] underline underline-offset-4 text-[#7C94B4] hover:text-black ml-1 cursor-pointer"
+              >
+                Clear all
+              </button>
+            </div>
+          )}
 
           {filteredProducts.length === 0 ? (
             <div className="py-16 text-center border border-[#E8E8E1] rounded-[3px]">

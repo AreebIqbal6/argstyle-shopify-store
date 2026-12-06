@@ -2,21 +2,21 @@
 @import 'tw-animate-css';
 
 :root {
-  --typeHeaderPrimary: var(--font-outfit), 'Outfit', sans-serif;
-  --typeBasePrimary: var(--font-outfit), 'Outfit', sans-serif;
+  --typeHeaderPrimary: var(--font-outfit), 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --typeBasePrimary: var(--font-outfit), 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
   --buttonRadius: 3px;
 
   --colorAnnouncement: #7C94B4;
   --colorAnnouncementText: #FFFFFF;
   --colorBody: #FFFFFF;
-  --colorBodyDim: #F2F2F2;
-  --colorBodyLightDim: #FAFAFA;
-  --colorBodyMediumDim: #F5F5F5;
+  --colorBodyDim: #F4F3EF;
+  --colorBodyLightDim: #FAF9F7;
+  --colorBodyMediumDim: #F2F1EC;
   --colorBorder: #E8E8E1;
 
   --colorBtnPrimary: #7C94B4;
   --colorBtnPrimaryLight: #9CAEC7;
-  --colorBtnPrimaryDim: #6C87AB;
+  --colorBtnPrimaryDim: #6782A6;
   --colorBtnPrimaryText: #FFFFFF;
 
   --colorCartDot: #0EC795;
@@ -26,19 +26,25 @@
   --colorNavText: #321004;
   --colorPrice: #1C1D1D;
   --colorSaleTag: #D12631;
-  --colorTextBody: #000000;
+  --colorTextBody: #141413;
   --colorTextSavings: #C20000;
   --colorGreenerBg: #D8E4D4;
+
+  /* Emil Kowalski custom UI curves */
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-expo: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @theme inline {
-  --font-sans: var(--font-outfit), 'Outfit', sans-serif;
-  --font-display: var(--font-outfit), 'Outfit', sans-serif;
+  --font-sans: var(--font-outfit), 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-outfit), 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
   --color-brand: #7C94B4;
-  --color-brand-hover: #6C87AB;
+  --color-brand-hover: #6782A6;
   --color-nav-ink: #321004;
   --color-sage-band: #D8E4D4;
   --color-border-subtle: #E8E8E1;
+  --color-linen: #FAF9F7;
 }
 
 * {
@@ -47,20 +53,35 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
+  color-scheme: light;
 }
 
 body {
   margin: 0;
   background-color: var(--colorBody);
   color: var(--colorTextBody);
-  font-family: var(--font-outfit), 'Outfit', sans-serif;
+  font-family: var(--font-outfit), 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 14px;
   font-weight: 300;
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* Tabular numerals for prices, quantities & cart totals */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile button press response (Emil Kowalski Design Engineering) */
+.btn-tactile {
+  transition: transform 150ms var(--ease-out-expo), background-color 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+.btn-tactile:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 /* Announcement bar continuous marquee */
@@ -76,49 +97,87 @@ body {
 .announcement-track {
   display: flex;
   width: max-content;
-  animation: announcement-scroll 34s linear infinite;
+  animation: announcement-scroll 38s linear infinite;
 }
 
 .announcement-track.is-paused {
   animation-play-state: paused;
 }
 
-/* Smooth fade for hero carousel & hover images */
+/* Hardware-accelerated secondary image crossfade & fine-pointer gated quick-add */
 .product-card-img-secondary {
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 320ms var(--ease-out-expo);
 }
 
-.group:hover .product-card-img-secondary {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .product-card-img-secondary {
+    opacity: 1;
+  }
+
+  .product-card-quickadd {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 200ms var(--ease-out-expo), transform 220ms var(--ease-out-expo);
+  }
+
+  .group:hover .product-card-quickadd,
+  .group:focus-within .product-card-quickadd {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.product-card-quickadd {
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+/* On touch devices keep quick-add unobtrusively hidden in favor of clean tap-to-PDP */
+@media (hover: none) {
+  .product-card-quickadd {
+    display: none;
+  }
 }
 
-.group:hover .product-card-quickadd {
-  opacity: 1;
-  transform: translateY(0);
+/* Keyboard accessibility focus states */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #7C94B4;
+  outline-offset: 2px;
 }
 
-/* Custom subtle scrollbars for filter drawers */
+/* Subtle custom scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #fafafa;
+  background: #FAF9F7;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d4d4cc;
+  background: #D4D4CC;
   border-radius: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .announcement-track {
     animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
   }
 }

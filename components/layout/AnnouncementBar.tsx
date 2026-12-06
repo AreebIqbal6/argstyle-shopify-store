@@ -24,12 +24,13 @@ export function AnnouncementBar() {
         type="button"
         onClick={() => setPaused((p) => !p)}
         aria-label={paused ? 'Play announcement slideshow' : 'Pause announcement slideshow'}
-        className="absolute left-3 z-10 w-6 h-6 flex items-center justify-center text-white/80 hover:text-white transition-colors"
+        className="absolute left-0 top-0 bottom-0 z-10 pl-3.5 pr-3 flex items-center justify-center text-white/85 hover:text-white transition-colors cursor-pointer"
+        style={{ backgroundColor: '#7C94B4' }}
       >
         {paused ? <Play size={11} strokeWidth={2} /> : <Pause size={11} strokeWidth={2} />}
       </button>
 
-      <div className="w-full overflow-hidden pl-10 pr-4">
+      <div className="w-full overflow-hidden pl-11 pr-4">
         <div className={`announcement-track ${paused ? 'is-paused' : ''}`}>
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center shrink-0">

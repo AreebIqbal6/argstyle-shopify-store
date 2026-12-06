@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { Analytics } from '@vercel/analytics/next';
+import { Toaster } from 'sonner';
 import './globals.css';
 import { getAllCatalogProducts } from '@/lib/data/products';
 import { StoreProvider } from '@/lib/context/store-context';
@@ -17,6 +18,7 @@ const outfit = localFont({
   weight: '100 900',
   variable: '--font-outfit',
   display: 'swap',
+  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -27,12 +29,32 @@ export const metadata: Metadata = {
   },
   description:
     'ARG Style — GOTS & OCS certified organic apparel, footwear, knitwear, and multifunctional baby equipment crafted for color, comfort, and timeless durability.',
+  manifest: '/manifest.json',
+  alternates: {
+    canonical: 'https://www.argstyle.com/',
+  },
   openGraph: {
     title: 'ARG STYLE — A Colorful Universe For a Wonderful Life',
     description:
       'GOTS & OCS certified organic clothing, footwear, and nursery essentials by ARG Style.',
+    url: 'https://www.argstyle.com',
     siteName: 'ARG STYLE',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'ARG Style — GOTS & OCS Certified Organic Clothing & Nursery Essentials',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ARG STYLE — Organic Apparel, Footwear & Nursery Essentials',
+    description:
+      'GOTS & OCS certified organic clothing, knitwear, footwear, and multifunctional baby equipment by ARG Style.',
+    images: ['/og-image.png'],
   },
   icons: {
     icon: [
@@ -44,7 +66,32 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
   themeColor: '#7C94B4',
+};
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'ARG Style',
+  url: 'https://www.argstyle.com',
+  logo: 'https://www.argstyle.com/arg-style-logo.png',
+  email: 'support@argstyle.com',
+  description:
+    'GOTS & OCS certified organic children’s clothing, knitwear, footwear, and multifunctional nursery equipment.',
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'ARG Style',
+  url: 'https://www.argstyle.com',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: 'https://www.argstyle.com/search?q={search_term_string}',
+    'query-input': 'required name=search_term_string',
+  },
 };
 
 export default async function RootLayout({
@@ -56,17 +103,47 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className={outfit.variable}>
-      <body className="antialiased bg-white text-black font-sans min-h-screen flex flex-col">
+      <body className="antialiased bg-white text-[#141413] font-sans min-h-screen flex flex-col">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#7C94B4] focus:text-white focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.16em]"
+        >
+          Skip to main content
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
         <StoreProvider initialProducts={products}>
           <SiteHeader />
           <AnnouncementBar />
-          <main className="flex-1 w-full">{children}</main>
+          <main id="main-content" className="flex-1 w-full">
+            {children}
+          </main>
           <SiteFooter />
           <CartDrawer />
           <SearchModal />
           <NewsletterPopup />
+          <Toaster
+            position="bottom-right"
+            toastOptions={{
+              style: {
+                background: '#FFFFFF',
+                color: '#1C1D1D',
+                border: '1px solid #E8E8E1',
+                borderRadius: '6px',
+                fontFamily: 'var(--font-outfit), sans-serif',
+                fontSize: '13px',
+                boxShadow: '0 12px 32px -12px rgba(28, 29, 29, 0.16)',
+              },
+            }}
+          />
         </StoreProvider>
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.VERCEL === '1' && <Analytics />}
       </body>
     </html>
   );
