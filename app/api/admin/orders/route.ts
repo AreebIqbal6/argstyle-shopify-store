@@ -3,6 +3,8 @@ import type { CourierPartner, OrderStatus, PaymentStatus } from '@/lib/types';
 import { getAuthenticatedUser } from '@/lib/server/auth';
 import { getOrderByNumber, listAllOrders, saveOrder } from '@/lib/server/orders';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   const user = await getAuthenticatedUser();
   if (!user || user.role !== 'admin') {

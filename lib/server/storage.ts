@@ -16,7 +16,7 @@ function useVercelBlob(): boolean {
 export async function readJsonStore<T>(key: string): Promise<T | null> {
   if (useVercelBlob()) {
     try {
-      const result = await get(key, { access: 'private' });
+      const result = await get(key, { access: 'private', useCache: false });
       if (!result || result.statusCode !== 200 || !result.stream) {
         return null;
       }
@@ -45,6 +45,7 @@ export async function writeJsonStore<T>(key: string, data: T): Promise<void> {
       contentType: 'application/json',
       addRandomSuffix: false,
       allowOverwrite: true,
+      cacheControlMaxAge: 0,
     });
     return;
   }

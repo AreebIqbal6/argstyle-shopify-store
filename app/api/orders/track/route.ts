@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { getOrderByNumber } from '@/lib/server/orders';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const orderNumber = (searchParams.get('orderNumber') || '').trim().toUpperCase();
