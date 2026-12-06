@@ -628,9 +628,29 @@ export async function getAllCatalogProducts(): Promise<Product[]> {
     return CATALOG_PRODUCTS;
   }
 
-  const liveHandles = new Set(liveProducts.map((p) => p.handle));
-  const fallbackFill = CATALOG_PRODUCTS.filter((p) => !liveHandles.has(p.handle));
-  return [...liveProducts, ...fallbackFill];
+  const liveByHandle = new Map(liveProducts.map((p) => [p.handle, p]));
+  const mergedCurated = CATALOG_PRODUCTS.map((curated) => {
+    const live = liveByHandle.get(curated.handle);
+    if (!live) return curated;
+    return {
+      ...curated,
+      id: live.id,
+      title: live.title || curated.title,
+      price: live.price > 0 ? live.price : curated.price,
+      compareAtPrice: live.compareAtPrice ?? curated.compareAtPrice,
+      images: live.images.length > 0 ? live.images : curated.images,
+      sizes: live.sizes.length > 0 ? live.sizes : curated.sizes,
+      outOfStockSizes: live.outOfStockSizes,
+      variants: live.variants.length > 0 ? live.variants : curated.variants,
+      tags: Array.from(new Set([...curated.tags, ...live.tags])),
+      collections: Array.from(new Set([...curated.collections, ...live.collections])),
+      isShopifyLive: true,
+    };
+  });
+
+  const curatedHandles = new Set(CATALOG_PRODUCTS.map((p) => p.handle));
+  const extraLiveProducts = liveProducts.filter((p) => !curatedHandles.has(p.handle));
+  return [...mergedCurated, ...extraLiveProducts];
 }
 
 export function getProductsByCollection(products: Product[], handle: string): Product[] {
