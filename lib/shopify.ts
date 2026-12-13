@@ -5,6 +5,93 @@ const storefrontAccessToken =
   process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN ||
   process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN;
 const apiVersion = '2024-10';
+export const DEFAULT_SHOPIFY_DESCRIPTION =
+  'Crafted from breathable combed cotton fabrics for lasting comfort and crisp everyday wear.';
+
+function inferShopifyCollections(
+  collectionHandles: string[],
+  tags: string[],
+  productType: string
+): string[] {
+  const tagsLower = tags.map((t) => t.trim().toLowerCase()).filter(Boolean);
+  const result = new Set<string>(['all', 'new-in', ...collectionHandles, ...tagsLower]);
+  const haystack = [productType, ...tagsLower, ...collectionHandles].join(' ').toLowerCase();
+
+  if (/\b(t-shirt|tshirt|tee)s?\b/.test(haystack)) {
+    result.add('tops');
+    result.add('t-shirts');
+    result.add('jersey-basics');
+  }
+  if (/\b(sweatpant|jogger)s?\b/.test(haystack)) {
+    result.add('bottoms');
+    result.add('sweatpants');
+    result.add('pants');
+    result.add('jersey-basics');
+  }
+  if (/\b(sweatshirt|hoodie)s?\b/.test(haystack)) {
+    result.add('tops');
+    result.add('sweatshirts');
+    result.add('jersey-basics');
+  }
+  if (/\b(shirt|polo|overshirt)s?\b/.test(haystack) && !/\bt-shirt\b/.test(haystack)) {
+    result.add('tops');
+    result.add('shirts-polos');
+  }
+  if (/\b(jacket|outerwear|coat)s?\b/.test(haystack)) {
+    result.add('tops');
+    result.add('jackets');
+  }
+  if (/\bvests?\b/.test(haystack)) {
+    result.add('tops');
+    result.add('vests');
+  }
+  if (/\b(jean|denim)s?\b/.test(haystack)) {
+    result.add('bottoms');
+    result.add('jeans');
+    result.add('pants');
+    result.add('the-denim-collection');
+  }
+  if (/\b(pant|chino|trouser)s?\b/.test(haystack)) {
+    result.add('bottoms');
+    result.add('pants');
+  }
+  if (/\b(knit|sweater|cardigan)s?\b/.test(haystack)) {
+    result.add('tops');
+    result.add('knitwear');
+    result.add('cardigans-sweaters');
+    result.add('cotton-knit');
+  }
+  if (/\bdress(es)?\b/.test(haystack)) {
+    result.add('tops');
+    result.add('dresses');
+    result.add('women');
+  }
+  if (/\bblouses?\b/.test(haystack)) {
+    result.add('tops');
+    result.add('blouses');
+    result.add('women');
+  }
+  if (/\b(shoe|boot|footwear)s?\b/.test(haystack)) {
+    result.add('shoes-and-boots');
+  }
+
+  const hasAudience =
+    result.has('men') || result.has('women') || result.has('kids') || result.has('unisex');
+  if (result.has('unisex') || !hasAudience) {
+    result.add('men');
+    result.add('women');
+  }
+
+  const explicitlyHighlighted =
+    tagsLower.includes('highlighted-main') ||
+    tagsLower.includes('new-in') ||
+    collectionHandles.includes('highlighted-main');
+  if (explicitlyHighlighted || (!result.has('main-page') && !result.has('frontpage'))) {
+    result.add('highlighted-main');
+  }
+
+  return Array.from(result);
+}
 
 export function isShopifyConfigured(): boolean {
   return Boolean(
@@ -24,7 +111,7 @@ interface ShopifyGraphQLResponse<T> {
 export async function shopifyFetch<T = Record<string, unknown>>({
   query,
   variables = {},
-  revalidate = 60,
+  revalidate = 30,
 }: {
   query: string;
   variables?: Record<string, unknown>;
@@ -122,7 +209,12 @@ function normalizeShopifyProduct(node: ShopifyProductNode): Product {
   const compareAt = variants[0]?.compareAtPrice;
   const sizes = Array.from(new Set(variants.map((v) => v.size)));
   const outOfStockSizes = variants.filter((v) => !v.available).map((v) => v.size);
-  const collectionHandles = node.collections?.edges.map((e) => e.node.handle) || ['all'];
+  const collectionHandles = node.collections?.edges.map((e) => e.node.handle) || [];
+  const inferredCollections = inferShopifyCollections(
+    collectionHandles,
+    node.tags || [],
+    node.productType || ''
+  );
   const colorFromTitle = node.title.includes(' - ') ? node.title.split(' - ').pop()!.trim() : 'Signature';
 
   return {
@@ -135,29 +227,28 @@ function normalizeShopifyProduct(node: ShopifyProductNode): Product {
     compareAtPrice: compareAt,
     productType: node.productType || 'Clothing',
     material: 'Combed Cotton',
-    collections: Array.from(new Set(['all', ...collectionHandles])),
+    collections: inferredCollections,
     tags: node.tags || [],
     images: images.length > 0 ? images : ['/catalog/arg-men-sweatshirt.jpg'],
     sizes: sizes.length > 0 ? sizes : ['Standard'],
     outOfStockSizes,
     variants,
-    description:
-      node.description ||
-      'Crafted from breathable combed cotton fabrics for lasting comfort and crisp everyday wear.',
+    description: node.description?.trim() || DEFAULT_SHOPIFY_DESCRIPTION,
     materialsDetail: '100% COMBED COTTON',
     cleaningInstructions:
       'Machine wash at 30°C • Wash inside out • Do not bleach • Iron on low heat on reverse • Wash with similar colours',
     sizeGuideNote: 'Standard relaxed fit. Size up for a looser silhouette.',
     countryOfOrigin: 'Designed & Crafted in Pakistan',
-    quickAddMode: sizes.length > 1 ? 'sizes' : 'single',
+    quickAddMode: sizes.length > 1 || sizes[0] !== 'Standard' ? 'sizes' : 'single',
     isShopifyLive: true,
+    shopifyManaged: true,
   };
 }
 
 let cachedShopifyProducts: { data: Product[]; fetchedAt: number } | null = null;
-const CACHE_TTL_MS = 60_000;
+const CACHE_TTL_MS = 30_000;
 
-export async function getShopifyProducts(limit = 50): Promise<Product[]> {
+export async function getShopifyProducts(limit = 100): Promise<Product[]> {
   if (!isShopifyConfigured()) return [];
   if (cachedShopifyProducts && Date.now() - cachedShopifyProducts.fetchedAt < CACHE_TTL_MS) {
     return cachedShopifyProducts.data;
@@ -165,7 +256,7 @@ export async function getShopifyProducts(limit = 50): Promise<Product[]> {
 
   const query = `
     query getStorefrontProducts($first: Int!) {
-      products(first: $first) {
+      products(first: $first, sortKey: CREATED_AT, reverse: true) {
         edges {
           node {
             id
@@ -181,7 +272,7 @@ export async function getShopifyProducts(limit = 50): Promise<Product[]> {
                 }
               }
             }
-            images(first: 6) {
+            images(first: 10) {
               edges {
                 node {
                   url
@@ -189,7 +280,7 @@ export async function getShopifyProducts(limit = 50): Promise<Product[]> {
                 }
               }
             }
-            variants(first: 20) {
+            variants(first: 30) {
               edges {
                 node {
                   id

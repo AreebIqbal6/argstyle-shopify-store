@@ -6,7 +6,7 @@ import { HeroSlideshow } from '@/components/home/HeroSlideshow';
 import { ProductGrid } from '@/components/product/ProductGrid';
 import { EditorialTrio } from '@/components/home/EditorialTrio';
 
-export const revalidate = 60;
+export const revalidate = 30;
 
 function SectionHeader({
   eyebrow,

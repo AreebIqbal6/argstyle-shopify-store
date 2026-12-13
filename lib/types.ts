@@ -43,6 +43,7 @@ export interface Product {
   countryOfOrigin: string;
   quickAddMode?: 'sizes' | 'single';
   isShopifyLive?: boolean;
+  shopifyManaged?: boolean;
 }
 
 export interface CollectionMeta {

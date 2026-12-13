@@ -8,7 +8,7 @@ import {
 } from '@/lib/data/products';
 import { ProductDetailView } from '@/components/product/ProductDetailView';
 
-export const revalidate = 60;
+export const revalidate = 30;
 
 export async function generateStaticParams() {
   return CATALOG_PRODUCTS.map((p) => ({ handle: p.handle }));

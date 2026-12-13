@@ -1,5 +1,5 @@
 import type { Product, ProductVariant } from '@/lib/types';
-import { getShopifyProducts } from '@/lib/shopify';
+import { DEFAULT_SHOPIFY_DESCRIPTION, getShopifyProducts } from '@/lib/shopify';
 
 function makeVariants(
   handle: string,
@@ -63,6 +63,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     sizeGuideNote: ADULT_SIZEGUIDE,
     countryOfOrigin: 'Designed & Crafted in Pakistan',
     quickAddMode: 'sizes',
+    shopifyManaged: true,
   },
   {
     id: 'arg-prod-sig-05',
@@ -91,6 +92,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     sizeGuideNote: ADULT_SIZEGUIDE,
     countryOfOrigin: 'Designed & Crafted in Pakistan',
     quickAddMode: 'sizes',
+    shopifyManaged: true,
   },
   {
     id: 'arg-prod-sig-06',
@@ -119,6 +121,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     sizeGuideNote: ADULT_SIZEGUIDE,
     countryOfOrigin: 'Designed & Crafted in Pakistan',
     quickAddMode: 'sizes',
+    shopifyManaged: true,
   },
   {
     id: 'arg-prod-sig-07',
@@ -147,6 +150,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     sizeGuideNote: ADULT_SIZEGUIDE,
     countryOfOrigin: 'Designed & Crafted in Pakistan',
     quickAddMode: 'sizes',
+    shopifyManaged: true,
   },
 
   // ================= ROW 1: ARG SIGNATURE ARRIVALS (INCLUDING ALL 3 UPLOADED ARG PHOTOS) =================
@@ -640,26 +644,40 @@ export const CATALOG_PRODUCTS: Product[] = [
 ];
 
 /**
- * Returns the PKR-native ARG Style Pakistan catalog, attaching live Shopify variant IDs
- * whenever a matching product handle exists in Shopify Storefront API (preserving PKR pricing).
+ * Returns the live ARG Style Pakistan catalog synced directly with Shopify Admin:
+ * - Any Shopify product priced in realistic PKR (>= 500) overrides title, description,
+ *   images, price, compare-at price, sizes, inventory availability, and tags live.
+ * - Brand-new active PKR products created in Shopify Admin appear automatically.
+ * - `shopifyManaged` items archived/drafted/deleted in Shopify disappear automatically.
  */
 export async function getAllCatalogProducts(): Promise<Product[]> {
-  const liveProducts = await getShopifyProducts(50);
+  const liveProducts = await getShopifyProducts(100);
   if (liveProducts.length === 0) {
     return CATALOG_PRODUCTS;
   }
 
   const liveByHandle = new Map(liveProducts.map((p) => [p.handle, p]));
-  return CATALOG_PRODUCTS.map((curated) => {
+  const livePkrProducts = liveProducts.filter((p) => p.price >= 500);
+  const curatedHandles = new Set(CATALOG_PRODUCTS.map((p) => p.handle));
+
+  const mergedCurated: Product[] = [];
+  for (const curated of CATALOG_PRODUCTS) {
     const live = liveByHandle.get(curated.handle);
-    if (!live) return curated;
+    if (!live) {
+      if (curated.shopifyManaged && livePkrProducts.length > 0) {
+        continue;
+      }
+      mergedCurated.push(curated);
+      continue;
+    }
 
     const liveHasPkr = live.price >= 500;
     const syncedPrice = liveHasPkr ? Math.round(live.price) : curated.price;
-    const syncedCompareAt =
-      liveHasPkr && live.compareAtPrice && live.compareAtPrice > syncedPrice
+    const syncedCompareAt = liveHasPkr
+      ? live.compareAtPrice && live.compareAtPrice > syncedPrice
         ? Math.round(live.compareAtPrice)
-        : curated.compareAtPrice;
+        : undefined
+      : curated.compareAtPrice;
 
     const hasExplicitSizes = live.sizes.length > 0 && live.sizes[0] !== 'Standard';
     const syncedSizes = hasExplicitSizes ? live.sizes : curated.sizes;
@@ -674,25 +692,61 @@ export async function getAllCatalogProducts(): Promise<Product[]> {
             size: v.size !== 'Standard' ? v.size : syncedSizes[idx] || curated.sizes[0] || 'M',
             color: v.color !== 'Signature' ? v.color : curated.colorName,
             price: liveHasPkr && v.price >= 500 ? Math.round(v.price) : syncedPrice,
-            compareAtPrice:
-              liveHasPkr && v.compareAtPrice && v.compareAtPrice > syncedPrice
+            compareAtPrice: liveHasPkr
+              ? v.compareAtPrice && v.compareAtPrice > syncedPrice
                 ? Math.round(v.compareAtPrice)
-                : syncedCompareAt,
+                : undefined
+              : syncedCompareAt,
             available: v.available,
             sku: v.sku || curated.variants[idx]?.sku || `ARG-${curated.handle.slice(0, 6).toUpperCase()}`,
           }))
         : curated.variants;
 
-    return {
+    if (!liveHasPkr) {
+      mergedCurated.push({
+        ...curated,
+        variants: syncedVariants,
+        isShopifyLive: true,
+      });
+      continue;
+    }
+
+    const hasRealShopifyImages =
+      live.images.length > 0 && !live.images[0].startsWith('/catalog/');
+
+    mergedCurated.push({
       ...curated,
+      title: live.title || curated.title,
+      productType: live.productType || curated.productType,
+      description:
+        live.description && live.description !== DEFAULT_SHOPIFY_DESCRIPTION
+          ? live.description
+          : curated.description,
+      images: hasRealShopifyImages ? live.images : curated.images,
+      tags: live.tags.length > 0 ? live.tags : curated.tags,
+      collections: Array.from(new Set([...curated.collections, ...live.collections])),
       price: syncedPrice,
       compareAtPrice: syncedCompareAt,
       sizes: syncedSizes,
       outOfStockSizes: syncedVariants.filter((v) => !v.available).map((v) => v.size),
       variants: syncedVariants,
+      quickAddMode: syncedSizes.length >= 1 ? 'sizes' : 'single',
       isShopifyLive: true,
-    };
-  });
+    });
+  }
+
+  const brandNewShopifyProducts = livePkrProducts
+    .filter((p) => !curatedHandles.has(p.handle))
+    .map((p) => ({
+      ...p,
+      price: Math.round(p.price),
+      compareAtPrice:
+        p.compareAtPrice && p.compareAtPrice > Math.round(p.price)
+          ? Math.round(p.compareAtPrice)
+          : undefined,
+    }));
+
+  return [...brandNewShopifyProducts, ...mergedCurated];
 }
 
 export function getProductsByCollection(products: Product[], handle: string): Product[] {

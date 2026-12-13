@@ -4,7 +4,7 @@ import { COLLECTIONS_MAP, getCollectionMeta } from '@/lib/data/collections';
 import { getAllCatalogProducts, getProductsByCollection } from '@/lib/data/products';
 import { CollectionView } from '@/components/collection/CollectionView';
 
-export const revalidate = 60;
+export const revalidate = 30;
 
 export async function generateStaticParams() {
   return Object.keys(COLLECTIONS_MAP).map((handle) => ({ handle }));

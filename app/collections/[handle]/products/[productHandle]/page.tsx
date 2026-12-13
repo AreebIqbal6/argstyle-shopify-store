@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { getAllCatalogProducts, getProductByHandle } from '@/lib/data/products';
 import { ProductDetailView } from '@/components/product/ProductDetailView';
 
-export const revalidate = 60;
+export const revalidate = 30;
 
 export async function generateMetadata({
   params,

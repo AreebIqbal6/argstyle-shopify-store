@@ -65,6 +65,8 @@ export const metadata: Metadata = {
   },
 };
 
+export const revalidate = 30;
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
