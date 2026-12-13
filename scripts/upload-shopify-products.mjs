@@ -63,7 +63,67 @@ async function getAdminToken() {
   return data.access_token;
 }
 
+const NEW_ARG_PRODUCTS = [
+  {
+    handle: 'arg-r1-tonal-embroidered-tee-black',
+    skuPrefix: 'ARG-R1BLK',
+    title: 'ARG R1 Tonal Embroidered Crewneck T-Shirt - Jet Black',
+    productType: 'T-Shirts',
+    vendor: 'ARG Style',
+    tags: ['highlighted-main', 'new-in', 'men', 'women', 'unisex', 't-shirt', 'arg-signature', 'r1'],
+    price: '2250',
+    compareAtPrice: '2750',
+    sizes: ['M'],
+    images: ['/catalog/arg-r1-tee-black.jpg'],
+    descriptionHtml:
+      '<p>Essential matte black crewneck t-shirt detailed with subtle tonal black R1 embroidery on the left chest. Cut from 220 GSM heavyweight combed cotton jersey with a structured ribbed collar.</p>',
+  },
+  {
+    handle: 'arg-glitch-serpent-graphic-tee-white',
+    skuPrefix: 'ARG-SNKWHT',
+    title: 'ARG Glitch Serpent Graphic T-Shirt - Optic White',
+    productType: 'T-Shirts',
+    vendor: 'ARG Style',
+    tags: ['highlighted-main', 'new-in', 'men', 'women', 'unisex', 't-shirt', 'graphic-tee', 'arg-signature'],
+    price: '2450',
+    compareAtPrice: '2950',
+    sizes: ['M'],
+    images: ['/catalog/arg-snake-tee-white.jpg'],
+    descriptionHtml:
+      '<p>Statement crewneck tee in optic white featuring a full-front distressed halftone serpent artwork in 220 GSM breathable pre-shrunk combed cotton jersey.</p>',
+  },
+  {
+    handle: 'arg-glitch-serpent-graphic-tee-charcoal',
+    skuPrefix: 'ARG-SNKCHR',
+    title: 'ARG Glitch Serpent Graphic T-Shirt - Charcoal Grey',
+    productType: 'T-Shirts',
+    vendor: 'ARG Style',
+    tags: ['highlighted-main', 'new-in', 'men', 'women', 'unisex', 't-shirt', 'graphic-tee', 'arg-signature'],
+    price: '2450',
+    compareAtPrice: '2950',
+    sizes: ['M'],
+    images: ['/catalog/arg-snake-tee-charcoal.jpg'],
+    descriptionHtml:
+      '<p>Washed charcoal grey crewneck t-shirt printed with our signature full-front distressed halftone serpent motif in tonal black ink on 220 GSM combed cotton jersey.</p>',
+  },
+  {
+    handle: 'arg-limited-edition-washed-sweatpants-mauve',
+    skuPrefix: 'ARG-LMTSWP',
+    title: 'ARG Limited Edition Washed Fleece Sweatpants - Dusty Mauve',
+    productType: 'Sweatpants',
+    vendor: 'ARG Style',
+    tags: ['highlighted-main', 'new-in', 'men', 'women', 'unisex', 'sweatpants', 'limited-edition', 'arg-signature'],
+    price: '3450',
+    compareAtPrice: '4100',
+    sizes: ['M'],
+    images: ['/catalog/arg-limited-sweatpants-mauve.jpg'],
+    descriptionHtml:
+      '<p>Relaxed open-hem fleece sweatpants finished in a vintage-washed dusty mauve dye with tonal distressed Limited Edition leg typography and an elasticated waistband.</p>',
+  },
+];
+
 const PRODUCTS_TO_UPLOAD = [
+  ...NEW_ARG_PRODUCTS,
   {
     handle: 'quilted-vest-w-moon-star-embroidery-endless-blue',
     title: 'Quilted Vest w. Moon & Star Embroidery - Endless Blue',
@@ -349,8 +409,8 @@ async function uploadProducts() {
   console.log(`\nDone! Created: ${created}, Failed: ${failed}`);
 }
 
-// Export list for CSV generator too
-export { PRODUCTS_TO_UPLOAD };
+// Export lists for CSV generator too
+export { NEW_ARG_PRODUCTS, PRODUCTS_TO_UPLOAD };
 
 if (process.argv[1] && process.argv[1].endsWith('upload-shopify-products.mjs')) {
   uploadProducts().catch((err) => {

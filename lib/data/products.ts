@@ -35,6 +35,120 @@ const YOUTH_SIZEGUIDE =
  * All prices are native Pakistani Rupees (PKR). Zero certifications or nursery-only clutter.
  */
 export const CATALOG_PRODUCTS: Product[] = [
+  // ================= ARG STYLE NEW SAMPLE DROP (SIZE M) =================
+  {
+    id: 'arg-prod-sig-04',
+    handle: 'arg-r1-tonal-embroidered-tee-black',
+    title: 'ARG R1 Tonal Embroidered Crewneck T-Shirt - Jet Black',
+    colorName: 'Jet Black',
+    colorHex: '#18181A',
+    price: 2250,
+    compareAtPrice: 2750,
+    productType: 'T-Shirts',
+    material: 'Cotton Jersey',
+    collections: ['all', 'new-in', 'bestsellers', 'highlighted-main', 'men', 'women', 'tops', 't-shirts', 'jersey-basics', 'autumn-winter-26'],
+    tags: ['highlighted-main', 'new-in', 'men', 'women', 'unisex', 't-shirt', 'arg-signature', 'r1'],
+    images: ['/catalog/arg-r1-tee-black.jpg'],
+    sizes: ['M'],
+    outOfStockSizes: [],
+    variants: makeVariants('arg-r1-tonal-embroidered-tee-black', 'Jet Black', ['M'], 2250, [], 2750),
+    swatches: [
+      { name: 'Jet Black', hex: '#18181A', productHandle: 'arg-r1-tonal-embroidered-tee-black' },
+      { name: 'Crisp White', hex: '#F7F7F5', productHandle: 'arg-signature-logo-crewneck-tee-white' },
+    ],
+    description:
+      'Essential matte black crewneck t-shirt detailed with subtle tonal black R1 embroidery on the left chest. Cut from heavyweight combed cotton jersey with a ribbed collar that keeps its shape through daily wear.',
+    materialsDetail: '100% COMBED RING-SPUN COTTON JERSEY (220 GSM)',
+    cleaningInstructions: DEFAULT_CLEANING,
+    sizeGuideNote: ADULT_SIZEGUIDE,
+    countryOfOrigin: 'Designed & Crafted in Pakistan',
+    quickAddMode: 'sizes',
+  },
+  {
+    id: 'arg-prod-sig-05',
+    handle: 'arg-glitch-serpent-graphic-tee-white',
+    title: 'ARG Glitch Serpent Graphic T-Shirt - Optic White',
+    colorName: 'Optic White',
+    colorHex: '#F8F8F7',
+    price: 2450,
+    compareAtPrice: 2950,
+    productType: 'T-Shirts',
+    material: 'Cotton Jersey',
+    collections: ['all', 'new-in', 'bestsellers', 'highlighted-main', 'men', 'women', 'tops', 't-shirts', 'jersey-basics', 'autumn-winter-26'],
+    tags: ['highlighted-main', 'new-in', 'men', 'women', 'unisex', 't-shirt', 'graphic-tee', 'arg-signature'],
+    images: ['/catalog/arg-snake-tee-white.jpg'],
+    sizes: ['M'],
+    outOfStockSizes: [],
+    variants: makeVariants('arg-glitch-serpent-graphic-tee-white', 'Optic White', ['M'], 2450, [], 2950),
+    swatches: [
+      { name: 'Optic White', hex: '#F8F8F7', productHandle: 'arg-glitch-serpent-graphic-tee-white' },
+      { name: 'Charcoal Grey', hex: '#6E7073', productHandle: 'arg-glitch-serpent-graphic-tee-charcoal' },
+    ],
+    description:
+      'Statement crewneck tee in optic white featuring a full-front distressed halftone serpent artwork. Tailored in breathable pre-shrunk combed cotton jersey for crisp drape in warm and layered seasons alike.',
+    materialsDetail: '100% COMBED COTTON JERSEY (220 GSM) • HIGH-DENSITY SCREEN PRINT',
+    cleaningInstructions: DEFAULT_CLEANING,
+    sizeGuideNote: ADULT_SIZEGUIDE,
+    countryOfOrigin: 'Designed & Crafted in Pakistan',
+    quickAddMode: 'sizes',
+  },
+  {
+    id: 'arg-prod-sig-06',
+    handle: 'arg-glitch-serpent-graphic-tee-charcoal',
+    title: 'ARG Glitch Serpent Graphic T-Shirt - Charcoal Grey',
+    colorName: 'Charcoal Grey',
+    colorHex: '#6E7073',
+    price: 2450,
+    compareAtPrice: 2950,
+    productType: 'T-Shirts',
+    material: 'Cotton Jersey',
+    collections: ['all', 'new-in', 'bestsellers', 'highlighted-main', 'men', 'women', 'tops', 't-shirts', 'jersey-basics', 'autumn-winter-26'],
+    tags: ['highlighted-main', 'new-in', 'men', 'women', 'unisex', 't-shirt', 'graphic-tee', 'arg-signature'],
+    images: ['/catalog/arg-snake-tee-charcoal.jpg'],
+    sizes: ['M'],
+    outOfStockSizes: [],
+    variants: makeVariants('arg-glitch-serpent-graphic-tee-charcoal', 'Charcoal Grey', ['M'], 2450, [], 2950),
+    swatches: [
+      { name: 'Charcoal Grey', hex: '#6E7073', productHandle: 'arg-glitch-serpent-graphic-tee-charcoal' },
+      { name: 'Optic White', hex: '#F8F8F7', productHandle: 'arg-glitch-serpent-graphic-tee-white' },
+    ],
+    description:
+      'Washed charcoal grey crewneck t-shirt printed with our signature full-front distressed halftone serpent motif in tonal black ink. Crafted in soft-touch 220 GSM combed cotton jersey with structured sleeve proportions.',
+    materialsDetail: '100% COMBED COTTON JERSEY (220 GSM) • HIGH-DENSITY SCREEN PRINT',
+    cleaningInstructions: DEFAULT_CLEANING,
+    sizeGuideNote: ADULT_SIZEGUIDE,
+    countryOfOrigin: 'Designed & Crafted in Pakistan',
+    quickAddMode: 'sizes',
+  },
+  {
+    id: 'arg-prod-sig-07',
+    handle: 'arg-limited-edition-washed-sweatpants-mauve',
+    title: 'ARG Limited Edition Washed Fleece Sweatpants - Dusty Mauve',
+    colorName: 'Dusty Mauve',
+    colorHex: '#8E7A88',
+    price: 3450,
+    compareAtPrice: 4100,
+    productType: 'Sweatpants',
+    material: 'Cotton Fleece',
+    collections: ['all', 'new-in', 'bestsellers', 'highlighted-main', 'men', 'women', 'bottoms', 'sweatpants', 'pants', 'jersey-basics', 'autumn-winter-26'],
+    tags: ['highlighted-main', 'new-in', 'men', 'women', 'unisex', 'sweatpants', 'limited-edition', 'arg-signature'],
+    images: ['/catalog/arg-limited-sweatpants-mauve.jpg'],
+    sizes: ['M'],
+    outOfStockSizes: [],
+    variants: makeVariants('arg-limited-edition-washed-sweatpants-mauve', 'Dusty Mauve', ['M'], 3450, [], 4100),
+    swatches: [
+      { name: 'Dusty Mauve', hex: '#8E7A88', productHandle: 'arg-limited-edition-washed-sweatpants-mauve' },
+      { name: 'Slate Blue', hex: '#6F88A8', productHandle: 'relaxed-fleece-joggers-slate-blue' },
+    ],
+    description:
+      'Relaxed open-hem fleece sweatpants finished in a vintage-washed dusty mauve dye with tonal distressed Limited Edition leg typography and a comfortable elasticated waistband.',
+    materialsDetail: '80% COMBED COTTON / 20% BRUSHED FLEECE (320 GSM) • ENZYME WASHED',
+    cleaningInstructions: DEFAULT_CLEANING,
+    sizeGuideNote: ADULT_SIZEGUIDE,
+    countryOfOrigin: 'Designed & Crafted in Pakistan',
+    quickAddMode: 'sizes',
+  },
+
   // ================= ROW 1: ARG SIGNATURE ARRIVALS (INCLUDING ALL 3 UPLOADED ARG PHOTOS) =================
   {
     id: 'arg-prod-sig-01',
@@ -539,10 +653,43 @@ export async function getAllCatalogProducts(): Promise<Product[]> {
   return CATALOG_PRODUCTS.map((curated) => {
     const live = liveByHandle.get(curated.handle);
     if (!live) return curated;
+
+    const liveHasPkr = live.price >= 500;
+    const syncedPrice = liveHasPkr ? Math.round(live.price) : curated.price;
+    const syncedCompareAt =
+      liveHasPkr && live.compareAtPrice && live.compareAtPrice > syncedPrice
+        ? Math.round(live.compareAtPrice)
+        : curated.compareAtPrice;
+
+    const hasExplicitSizes = live.sizes.length > 0 && live.sizes[0] !== 'Standard';
+    const syncedSizes = hasExplicitSizes ? live.sizes : curated.sizes;
+    const syncedVariants =
+      live.variants.length > 0
+        ? live.variants.map((v, idx) => ({
+            id: v.id,
+            title:
+              v.title && v.title !== 'Default Title'
+                ? v.title
+                : `${curated.colorName} / ${syncedSizes[idx] || curated.sizes[0] || 'M'}`,
+            size: v.size !== 'Standard' ? v.size : syncedSizes[idx] || curated.sizes[0] || 'M',
+            color: v.color !== 'Signature' ? v.color : curated.colorName,
+            price: liveHasPkr && v.price >= 500 ? Math.round(v.price) : syncedPrice,
+            compareAtPrice:
+              liveHasPkr && v.compareAtPrice && v.compareAtPrice > syncedPrice
+                ? Math.round(v.compareAtPrice)
+                : syncedCompareAt,
+            available: v.available,
+            sku: v.sku || curated.variants[idx]?.sku || `ARG-${curated.handle.slice(0, 6).toUpperCase()}`,
+          }))
+        : curated.variants;
+
     return {
       ...curated,
-      // Only adopt Shopify price if it is already denominated in realistic PKR (>= 500)
-      price: live.price >= 500 ? Math.round(live.price) : curated.price,
+      price: syncedPrice,
+      compareAtPrice: syncedCompareAt,
+      sizes: syncedSizes,
+      outOfStockSizes: syncedVariants.filter((v) => !v.available).map((v) => v.size),
+      variants: syncedVariants,
       isShopifyLive: true,
     };
   });

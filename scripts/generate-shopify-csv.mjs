@@ -6,7 +6,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { PRODUCTS_TO_UPLOAD } from './upload-shopify-products.mjs';
+import { NEW_ARG_PRODUCTS, PRODUCTS_TO_UPLOAD } from './upload-shopify-products.mjs';
 
 const SITE_BASE_URL = process.env.SITE_BASE_URL || 'https://www.argstyle.com';
 
@@ -44,43 +44,53 @@ const HEADERS = [
   'Status',
 ];
 
-const rows = [HEADERS.map(csvEscape).join(',')];
+function buildCsvForProducts(products) {
+  const rows = [HEADERS.map(csvEscape).join(',')];
 
-for (const prod of PRODUCTS_TO_UPLOAD) {
-  const maxRows = Math.max(prod.sizes.length, prod.images.length);
-  for (let i = 0; i < maxRows; i++) {
-    const isFirst = i === 0;
-    const size = prod.sizes[i];
-    const img = prod.images[i];
-    const row = [
-      prod.handle,
-      isFirst ? prod.title : '',
-      isFirst ? prod.descriptionHtml : '',
-      isFirst ? prod.vendor : '',
-      isFirst ? 'Apparel & Accessories > Clothing' : '',
-      isFirst ? prod.productType : '',
-      isFirst ? prod.tags.join(', ') : '',
-      isFirst ? 'TRUE' : '',
-      isFirst ? 'Size' : '',
-      size || '',
-      size ? `ARG-${prod.handle.slice(0, 6).toUpperCase()}-${i + 1}` : '',
-      size ? 'shopify' : '',
-      size ? '25' : '',
-      size ? 'continue' : '',
-      size ? 'manual' : '',
-      size ? prod.price : '',
-      size ? (prod.compareAtPrice || '') : '',
-      size ? 'TRUE' : '',
-      size ? 'TRUE' : '',
-      img ? `${SITE_BASE_URL}${img}` : '',
-      img ? String(i + 1) : '',
-      img ? prod.title : '',
-      isFirst ? 'active' : '',
-    ];
-    rows.push(row.map(csvEscape).join(','));
+  for (const prod of products) {
+    const maxRows = Math.max(prod.sizes.length, prod.images.length);
+    for (let i = 0; i < maxRows; i++) {
+      const isFirst = i === 0;
+      const size = prod.sizes[i];
+      const img = prod.images[i];
+      const row = [
+        prod.handle,
+        isFirst ? prod.title : '',
+        isFirst ? prod.descriptionHtml : '',
+        isFirst ? prod.vendor : '',
+        isFirst ? 'Apparel & Accessories > Clothing' : '',
+        isFirst ? prod.productType : '',
+        isFirst ? prod.tags.join(', ') : '',
+        isFirst ? 'TRUE' : '',
+        isFirst ? 'Size' : '',
+        size || '',
+        size ? `${prod.skuPrefix || `ARG-${prod.handle.slice(0, 6).toUpperCase()}`}-${size}` : '',
+        size ? 'shopify' : '',
+        size ? '25' : '',
+        size ? 'continue' : '',
+        size ? 'manual' : '',
+        size ? prod.price : '',
+        size ? (prod.compareAtPrice || '') : '',
+        size ? 'TRUE' : '',
+        size ? 'TRUE' : '',
+        img ? `${SITE_BASE_URL}${img}` : '',
+        img ? String(i + 1) : '',
+        img ? prod.title : '',
+        isFirst ? 'active' : '',
+      ];
+      rows.push(row.map(csvEscape).join(','));
+    }
   }
+
+  return rows;
 }
 
+const newOutPath = path.join(process.cwd(), 'shopify-new-arg-products.csv');
+const newRows = buildCsvForProducts(NEW_ARG_PRODUCTS);
+fs.writeFileSync(newOutPath, newRows.join('\n'), 'utf-8');
+console.log(`Generated ${newOutPath} with ${NEW_ARG_PRODUCTS.length} new products (${newRows.length - 1} variant/image rows).`);
+
 const outPath = path.join(process.cwd(), 'shopify-products-import.csv');
-fs.writeFileSync(outPath, rows.join('\n'), 'utf-8');
-console.log(`Generated ${outPath} with ${PRODUCTS_TO_UPLOAD.length} products (${rows.length - 1} variant/image rows).`);
+const allRows = buildCsvForProducts(PRODUCTS_TO_UPLOAD);
+fs.writeFileSync(outPath, allRows.join('\n'), 'utf-8');
+console.log(`Generated ${outPath} with ${PRODUCTS_TO_UPLOAD.length} products (${allRows.length - 1} variant/image rows).`);
